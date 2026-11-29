@@ -777,6 +777,7 @@ input, textarea {
     font-size: var(--font-size-xs);
     color: var(--color-text-secondary);
     margin-bottom: var(--space-1);
+    list-style: disc inside;
 }
 
 .timeline__details li strong {
