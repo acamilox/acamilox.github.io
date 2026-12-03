@@ -1621,7 +1621,8 @@ input, textarea {
     padding-top: var(--space-5);
     border-top: 1px solid var(--color-border);
     animation: slideDown var(--transition-normal) ease-out;
-    overflow: hidden;
+    overflow: visible;
+    position: relative;
 }
 
 @keyframes slideDown {
@@ -1633,7 +1634,7 @@ input, textarea {
     }
     to {
         opacity: 1;
-        max-height: 1000px;
+        max-height: none;
         padding-top: var(--space-5);
         border-top-width: 1px;
     }
@@ -1770,7 +1771,8 @@ input, textarea {
     padding-top: var(--space-4);
     border-top: 1px solid var(--color-border);
     animation: slideDown var(--transition-normal) ease-out;
-    overflow: hidden;
+    overflow: visible;
+    position: relative;
 }
 
 .education__pdf-viewer {
