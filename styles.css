@@ -57,8 +57,8 @@ nav { min-height: 74px; gap: 16px }
 #theme:hover { color: var(--blue) }
 #theme[aria-pressed="false"] svg:last-child,
 #theme[aria-pressed="true"] svg:first-child { display: none }
-#links { gap: clamp(20px, 2vw, 32px); font-weight: 500; font-size: 15px }
-#links a { position: relative; padding: 12px 0 }
+#links { gap: clamp(14px, 1.5vw, 24px); font-weight: 500; font-size: 15px }
+#links a { white-space: nowrap; position: relative; padding: 12px 0 }
 [aria-current]::after { content: ""; position: absolute; bottom: 4px; width: 100%; height: 2px; background: currentColor }
 .button { padding: 12px 21px; border: 1px solid #bcc9df; border-radius: 9px; color: var(--text); font: 600 16px/1.4 Space; justify-content: center }
 .button:hover { border-color: var(--blue); background: #eaf0ff; color: var(--blue) }
@@ -96,6 +96,12 @@ h1 { font-size: clamp(46px, 5.65vw, 76px); letter-spacing: -.07em; margin: 16px 
 
 /* Proyectos */
 .block { padding-block: 56px 66px }
+#sobre-mi { display: grid; grid-template-columns: 30% 1fr; gap: 18px }
+#sobre-mi p { max-width: 72ch; margin: 0; text-wrap: pretty }
+#sobre-mi p + p { margin-top: 14px }
+@media (max-width: 720px) {
+  #sobre-mi { grid-template-columns: 1fr }
+}
 .block + .block { border-top: 1px solid var(--line) }
 h2 { font-size: clamp(28px, 2.7vw, 38px); letter-spacing: -.045em }
 #hero, #experiencia, #formacion { background-color: var(--panel) }
@@ -170,7 +176,7 @@ footer { border-top: 1px solid var(--line); padding-block: 22px }
   html { scroll-behavior: smooth }
   a, button { transition: color .16s, background-color .16s, border-color .16s, translate .2s, scale .2s }
 }
-@media (max-width: 1050px) {
+@media (max-width: 1130px) {
   .wrap { width: 90% }
   .bio { font-size: 17px }
   .projects { gap: 12px }
@@ -179,7 +185,7 @@ footer { border-top: 1px solid var(--line); padding-block: 22px }
   .tags li { padding: 4px; font-size: 11px }
   h3 { font-size: 21px }
 }
-@media (max-width: 1050px) {
+@media (max-width: 1130px) {
   nav { min-height: 64px; flex-wrap: wrap; gap: 14px }
   #theme { margin-left: 0 }
   .cv { margin-left: auto; padding: 8px 12px }
@@ -242,11 +248,11 @@ footer { border-top: 1px solid var(--line); padding-block: 22px }
   from { opacity: 0; transform: rotate(-80deg) scale(.6) }
 }
 @media (prefers-reduced-motion: no-preference) {
-  #sobre-mi > * { animation: enter .52s cubic-bezier(.2,.7,.25,1) backwards }
-  #sobre-mi .role { animation-delay: 70ms }
-  #sobre-mi .bio { animation-delay: 140ms }
-  #sobre-mi .actions { animation-delay: 210ms }
-  #sobre-mi .social { animation-delay: 280ms }
+  .intro-copy > * { animation: enter .52s cubic-bezier(.2,.7,.25,1) backwards }
+  .intro-copy .role { animation-delay: 70ms }
+  .intro-copy .bio { animation-delay: 140ms }
+  .intro-copy .actions { animation-delay: 210ms }
+  .intro-copy .social { animation-delay: 280ms }
   .portrait { animation: portrait-in .7s ease-out backwards }
   #theme svg { animation: rotate-icon .32s ease-out }
   [aria-current]::after { animation: underline .25s ease-out }
@@ -262,7 +268,7 @@ footer { border-top: 1px solid var(--line); padding-block: 22px }
     .projects article:hover .cover { transform: scale(1.04) }
     .button:hover { translate: 0 -2px }
   }
-  @media (max-width: 1050px) {
+  @media (max-width: 1130px) {
     .open #links { animation-duration: .18s }
   }
   .projects .entered { animation: enter .48s ease-out backwards }

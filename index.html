@@ -11,7 +11,7 @@
       if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
   <script src="script.js?v=5" defer></script>
 </head>
 <body>
@@ -20,6 +20,7 @@
     <nav class="wrap" aria-label="Principal">
       <div id="links">
         <a href="#hero" aria-current="location">Inicio</a>
+        <a href="#sobre-mi">Sobre mí</a>
         <a href="#proyectos">Proyectos</a>
         <a href="#experiencia">Experiencia</a>
         <a href="#stack">Stack</a>
@@ -44,7 +45,7 @@
   <main>
     <section id="hero">
       <div class="wrap intro">
-        <div id="sobre-mi">
+        <div class="intro-copy">
           <h1>Andrés Camacho</h1>
           <p class="role">Desarrollador Backend Junior</p>
           <p class="bio">Ingeniero de sistemas con enfoque en la automatización de procesos, desarrollo de APIs e integración de servicios mediante arquitecturas cliente-servidor.</p>
@@ -64,6 +65,14 @@
             <img src="perfil.jpg" width="800" height="800" alt="Andrés Camilo Camacho Labrador">
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="wrap block" id="sobre-mi">
+      <h2>Sobre mí</h2>
+      <div>
+        <p>En soporte técnico aprendí a detectar tareas repetitivas que podía automatizar. En Social Medical Data desarrollé una mesa de ayuda web para registrar y dar seguimiento a unas 35 incidencias diarias.</p>
+        <p>Lo que más me interesa del backend es cómo se organizan y consultan los datos. En ese mismo proyecto, reestructuré el esquema de PostgreSQL y optimicé las consultas para reducir en cerca de un 30 % el tiempo de búsqueda de registros históricos.</p>
       </div>
     </section>
 

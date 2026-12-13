@@ -7,6 +7,7 @@ Portfolio personal en español sobre desarrollo de APIs REST con Python y FastAP
 ## Contenido
 
 - **Inicio** presenta mi perfil y permite descargar el CV.
+- **Sobre mí** conecta mi experiencia en soporte técnico con la automatización y la optimización de consultas en PostgreSQL.
 - **Proyectos** reúne una API de autenticación con JWT, un gestor de tareas y un acortador de enlaces. Cada proyecto incluye tecnologías, detalles de implementación y acceso al repositorio.
 - **Experiencia y Stack** describen mi trayectoria profesional y las herramientas que utilizo.
 - **Formación, Certificados e Insignias** tienen accesos independientes desde el menú. Cada credencial enlaza a su página de verificación.
