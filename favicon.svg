@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="100" y2="100">
+      <stop offset="0%" stop-color="#0c1421"/>
+      <stop offset="100%" stop-color="#0f1a2e"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="100" y2="100">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <rect width="100" height="100" rx="16" fill="url(#bg)"/>
+  <rect x="1.5" y="1.5" width="97" height="97" rx="14.5" fill="none" stroke="url(#accent)" stroke-width="1.5" opacity="0.2"/>
+  
+  <!-- Terminal prompt symbol: $ with cursor -->
+  <g filter="url(#glow)" fill="url(#accent)">
+    <!-- $ symbol -->
+    <path d="M35 38 C35 32 38 28 43 28 C48 28 51 31 51 36 C51 40 49 43 45 44.5 L45 48 L55 48 L55 52 L35 52 L35 48 L43 48 L43 44 C39 43 37 40 37 36 C37 32 40 28 45 28 C50 28 53 31 53 36" fill="none" stroke="url(#accent)" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Cursor block -->
+    <rect x="58" y="28" width="8" height="24" rx="1" fill="url(#accent)" opacity="0.9">
+      <animate attributeName="opacity" values="0.9;0.2;0.9" dur="1.2s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+</svg>

@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Andrés Camilo Camacho Labrador - Junior Backend Developer">
+  <title>Andrés Camacho | Backend Developer</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Background canvas - single ambient motion -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  
+  <!-- Header / Navigation -->
+  <header class="header" role="banner">
+    <nav class="nav" aria-label="Navegación principal">
+      <a href="#hero" class="nav-brand">Andrés Camacho</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <ul id="nav-menu" class="nav-menu" role="menubar">
+        <li role="none"><a href="#hero" class="nav-link" role="menuitem" data-section="hero">Inicio</a></li>
+        <li role="none"><a href="#sobre-mi" class="nav-link" role="menuitem" data-section="sobre-mi">Sobre mí</a></li>
+        <li role="none"><a href="#stack" class="nav-link" role="menuitem" data-section="stack">Stack</a></li>
+        <li role="none"><a href="#proyectos" class="nav-link" role="menuitem" data-section="proyectos">Proyectos</a></li>
+        <li role="none"><a href="#diagramas" class="nav-link" role="menuitem" data-section="diagramas">Diagramas</a></li>
+        <li role="none"><a href="#experiencia" class="nav-link" role="menuitem" data-section="experiencia">Experiencia</a></li>
+        <li role="none"><a href="#formacion" class="nav-link" role="menuitem" data-section="formacion">Formación</a></li>
+        <li role="none"><a href="#certificaciones" class="nav-link" role="menuitem" data-section="certificaciones">Certificaciones</a></li>
+        <li role="none"><a href="#contacto" class="nav-link" role="menuitem" data-section="contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main role="main">
+    <!-- 01 — Hero -->
+    <section id="hero" class="section hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <h1 id="hero-title" class="hero-title">
+              <span class="hero-name">Andrés Camilo Camacho Labrador</span>
+              <br>
+              <span class="hero-role">Backend Developer Junior</span>
+            </h1>
+            <p class="hero-description">
+              Backend Junior Python Developer | IT Incident Manager | Azure Cloud
+            </p>
+            <div class="hero-actions">
+              <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
+              <a href="CV-Andres-Camacho-Labrador.pdf" class="btn btn-secondary" download>Descargar CV</a>
+              <a href="https://www.linkedin.com/in/andr%C3%A9s-camilo-camacho-labrador-05b034246/" class="btn btn-secondary" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <a href="https://www.linkedin.com/in/andr%C3%A9s-camilo-camacho-labrador-05b034246/" class="hero-photo" target="_blank" rel="noopener" aria-label="Ver perfil de LinkedIn">
+              <img src="perfil.jpg" alt="Foto de perfil de Andrés Camilo Camacho Labrador" width="280" height="280">
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <div class="section-divider"></div>
+<!-- 02 — Sobre mí -->
+    <section id="sobre-mi" class="section sobre-mi" aria-labelledby="sobre-mi-title">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="sobre-mi-title" class="section-title">Sobre mí</h2>
+        </header>
+        <div class="content-main">
+          <p class="lead">
+              Ingeniero de Sistemas (Universidad Piloto de Colombia) con experiencia construyendo APIs REST con Python y FastAPI, integración con PostgreSQL, automatización de procesos y aplicaciones backend escalables. También con conocimientos en Docker, Git, administración de Azure y buenas prácticas como SOLID y Clean Code. Vengo del mundo del soporte y la mesa de ayuda: automatizar lo que otros veían como tareas manuales. Hoy me enfoco en backend, APIs y la combinación de inteligencia artificial con automatización para resolver problemas reales.
+            </p>
+        </div>
+      </div>
+    </section>
+
+    
+    <div class="section-divider"></div>
+<!-- 03 — Stack tecnológico -->
+    <section id="stack" class="section stack" aria-labelledby="stack-title">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="stack-title" class="section-title">Stack tecnológico</h2>
+        </header>
+        <div class="stack-grid">
+          <div class="tech-item" data-tech="python">
+            <img src="https://skillicons.dev/icons?i=python" alt="Python" class="tech-icon">
+            <span class="tech-name">Python</span>
+          </div>
+          <div class="tech-item" data-tech="fastapi">
+            <img src="https://skillicons.dev/icons?i=fastapi" alt="FastAPI" class="tech-icon">
+            <span class="tech-name">FastAPI</span>
+          </div>
+
+          <div class="tech-item" data-tech="postgres">
+            <img src="https://skillicons.dev/icons?i=postgres" alt="PostgreSQL" class="tech-icon">
+            <span class="tech-name">PostgreSQL</span>
+          </div>
+          <div class="tech-item" data-tech="mysql">
+            <img src="https://skillicons.dev/icons?i=mysql" alt="MySQL" class="tech-icon">
+            <span class="tech-name">MySQL</span>
+          </div>
+          <div class="tech-item" data-tech="mongodb">
+            <img src="https://skillicons.dev/icons?i=mongodb" alt="MongoDB" class="tech-icon">
+            <span class="tech-name">MongoDB</span>
+          </div>
+          <div class="tech-item" data-tech="sqlite">
+            <img src="https://skillicons.dev/icons?i=sqlite" alt="SQLite" class="tech-icon">
+            <span class="tech-name">SQLite</span>
+          </div>
+          <div class="tech-item" data-tech="sqlserver">
+            <img src="icons/sqlserver.svg" alt="SQL Server" class="tech-icon" width="56" height="56" decoding="async" loading="lazy">
+            <span class="tech-name">SQL Server</span>
+          </div>
+          <div class="tech-item" data-tech="mariadb">
+            <img src="icons/mariadb.svg" alt="MariaDB" class="tech-icon" width="56" height="56" decoding="async" loading="lazy">
+            <span class="tech-name">MariaDB</span>
+          </div>
+          <div class="tech-item" data-tech="docker">
+            <img src="https://skillicons.dev/icons?i=docker" alt="Docker" class="tech-icon">
+            <span class="tech-name">Docker</span>
+          </div>
+          <div class="tech-item" data-tech="git">
+            <img src="https://skillicons.dev/icons?i=git" alt="Git" class="tech-icon">
+            <span class="tech-name">Git</span>
+          </div>
+          <div class="tech-item" data-tech="github">
+            <img src="https://skillicons.dev/icons?i=github" alt="GitHub" class="tech-icon">
+            <span class="tech-name">GitHub</span>
+          </div>
+          <div class="tech-item" data-tech="azure">
+            <img src="https://skillicons.dev/icons?i=azure" alt="Azure" class="tech-icon">
+            <span class="tech-name">Azure</span>
+          </div>
+          <div class="tech-item" data-tech="githubactions">
+            <img src="https://skillicons.dev/icons?i=githubactions" alt="GitHub Actions" class="tech-icon">
+            <span class="tech-name">GitHub Actions</span>
+          </div>
+          <div class="tech-item" data-tech="postman">
+            <img src="https://skillicons.dev/icons?i=postman" alt="Postman" class="tech-icon">
+            <span class="tech-name">Postman</span>
+          </div>
+          <div class="tech-item" data-tech="linux">
+            <img src="https://skillicons.dev/icons?i=linux" alt="Linux" class="tech-icon">
+            <span class="tech-name">Linux</span>
+          </div>
+          <div class="tech-item" data-tech="bash">
+            <img src="https://skillicons.dev/icons?i=bash" alt="Bash" class="tech-icon">
+            <span class="tech-name">Bash</span>
+          </div>
+          <div class="tech-item" data-tech="vscode">
+            <img src="https://skillicons.dev/icons?i=vscode" alt="VS Code" class="tech-icon">
+            <span class="tech-name">VS Code</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+    <!-- 04 — Proyectos -->
+    <section id="proyectos" class="section proyectos" aria-labelledby="proyectos-title">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="proyectos-title" class="section-title">Proyectos</h2>
+        </header>
+        <div class="projects-grid">
+          <article class="project-card template" aria-hidden="true">
+            <div class="project-header">
+              <span class="project-tag">REST API</span>
+              <a href="#" class="project-link" aria-disabled="true">Repositorio ↗</a>
+            </div>
+            <h3 class="project-title">Nombre del proyecto</h3>
+            <p class="project-description">Descripción breve del proyecto, qué problema resuelve y su propósito principal.</p>
+            <div class="project-tech">
+              <span class="tech-badge">FastAPI</span>
+              <span class="tech-badge">PostgreSQL</span>
+              <span class="tech-badge">Docker</span>
+            </div>
+            <div class="project-features">
+              <strong>Qué resuelve</strong>
+              <ul class="feature-list">
+                <li>Funcionalidad principal implementada</li>
+                <li>Otra característica clave</li>
+                <li>Detalle técnico relevante</li>
+              </ul>
+            </div>
+            <a href="#" class="btn btn-primary btn-full" aria-disabled="true">Ver proyecto</a>
+          </article>
+          <article class="project-card template" aria-hidden="true">
+            <div class="project-header">
+              <span class="project-tag">Auth</span>
+              <a href="#" class="project-link" aria-disabled="true">Repositorio ↗</a>
+            </div>
+            <h3 class="project-title">Nombre del proyecto</h3>
+            <p class="project-description">Descripción breve del proyecto, qué problema resuelve y su propósito principal.</p>
+            <div class="project-tech">
+              <span class="tech-badge">FastAPI</span>
+              <span class="tech-badge">JWT</span>
+              <span class="tech-badge">bcrypt</span>
+            </div>
+            <div class="project-features">
+              <strong>Qué resuelve</strong>
+              <ul class="feature-list">
+                <li>Funcionalidad principal implementada</li>
+                <li>Otra característica clave</li>
+                <li>Detalle técnico relevante</li>
+              </ul>
+            </div>
+            <a href="#" class="btn btn-primary btn-full" aria-disabled="true">Ver proyecto</a>
+          </article>
+          <article class="project-card template" aria-hidden="true">
+            <div class="project-header">
+              <span class="project-tag">REST API</span>
+              <a href="#" class="project-link" aria-disabled="true">Repositorio ↗</a>
+            </div>
+            <h3 class="project-title">Nombre del proyecto</h3>
+            <p class="project-description">Descripción breve del proyecto, qué problema resuelve y su propósito principal.</p>
+            <div class="project-tech">
+              <span class="tech-badge">FastAPI</span>
+              <span class="tech-badge">SQLAlchemy</span>
+              <span class="tech-badge">Pydantic</span>
+            </div>
+            <div class="project-features">
+              <strong>Qué resuelve</strong>
+              <ul class="feature-list">
+                <li>Funcionalidad principal implementada</li>
+                <li>Otra característica clave</li>
+                <li>Detalle técnico relevante</li>
+              </ul>
+            </div>
+            <a href="#" class="btn btn-primary btn-full" aria-disabled="true">Ver proyecto</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 — Diagramas arquitectura -->
+    <section id="diagramas" class="section diagramas" aria-labelledby="diagramas-title">
+      <div class="container">
+        <header class="section-header">
+                    <h2 id="diagramas-title" class="section-title">Diagramas de arquitectura</h2>
+        </header>
+        <div class="diagramas-grid">
+          <article class="diagram-item template" aria-hidden="true">
+            <h3>Nombre del diagrama</h3>
+            <div class="mermaid-diagram">
+<pre class="mermaid">
+erDiagram
+    ENTIDAD_A {
+      int id PK
+      string campo1
+      string campo2
+    }
+    ENTIDAD_B {
+      int id PK
+      int entidad_a_id FK
+      string campo3
+    }
+    ENTIDAD_A ||--o{ ENTIDAD_B : relacion
+</pre>
+            </div>
+          </article>
+          <article class="diagram-item template" aria-hidden="true">
+            <h3>Nombre del diagrama</h3>
+            <div class="mermaid-diagram">
+<pre class="mermaid">
+erDiagram
+    ENTIDAD_A {
+      int id PK
+      string campo1
+      string campo2
+    }
+    ENTIDAD_B {
+      int id PK
+      int entidad_a_id FK
+      string campo3
+    }
+    ENTIDAD_A ||--o{ ENTIDAD_B : relacion
+</pre>
+            </div>
+          </article>
+          <article class="diagram-item template" aria-hidden="true">
+            <h3>Nombre del diagrama</h3>
+            <div class="mermaid-diagram">
+<pre class="mermaid">
+erDiagram
+    ENTIDAD_A {
+      int id PK
+      string campo1
+      string campo2
+    }
+    ENTIDAD_B {
+      int id PK
+      int entidad_a_id FK
+      string campo3
+    }
+    ENTIDAD_A ||--o{ ENTIDAD_B : relacion
+</pre>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    
+    <div class="section-divider"></div>
+<!-- 06 — Experiencia -->
+    <section id="experiencia" class="section experiencia" aria-labelledby="experiencia-title">
+      <div class="container">
+        <header class="section-header">
+                    <h2 id="experiencia-title" class="section-title">Experiencia</h2>
+        </header>
+        <div class="formacion-grid">
+          <div class="formation-item">
+            <span class="formation-year">Diciembre 2024 - Junio 2026</span>
+            <div class="formation-details">
+              <h4>Ingeniero de Soporte y desarrollo</h4>
+              <p class="company-name">Social Medical Data, Bogotá</p>
+              <ul class="responsibilities">
+                <li>Desarrollé e implementé una plataforma web para la mesa de ayuda que automatizó el registro, seguimiento y cierre de incidencias, integrando tecnologías backend con base de datos PostgreSQL, procesando un promedio de 35 tickets diarios con cerca del 92 por ciento de resolución en primera línea.</li>
+                <li>Optimicé la trazabilidad y disponibilidad de la información de soporte, mediante la creación de consultas SQL optimizadas y la reestructuración del esquema de base de datos PostgreSQL, reduciendo los tiempos de consulta de históricos en cerca de un 30 por ciento.</li>
+                <li>Lideré el proceso de gestión de incidencias, reduciendo los tiempos de respuesta en la gestión de incidentes en aproximadamente un 40 por ciento, mediante el diseño e implementación de un nuevo modelo operativo de soporte TIC, optimizando los flujos de atención, priorización y escalamiento.</li>
+                <li>Aceleré la resolución de incidencias complejas y la entrega de mejoras al sistema, mediante la colaboración activa con equipos multidisciplinarios en sesiones de análisis técnico-funcional, aplicando metodologías ágiles (Scrum) con ciclos de entrega quincenales.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="formation-item">
+            <span class="formation-year">Mayo 2024 - Noviembre 2024</span>
+            <div class="formation-details">
+              <h4>Practicante de Arquitectura TIC</h4>
+              <p class="company-name">Banco Agrario de Colombia, Bogotá</p>
+              <ul class="responsibilities">
+                <li>Contribuí al incremento de la eficiencia de la infraestructura tecnológica de banca virtual en cerca de un 15 por ciento, mediante el apoyo al diseño e implementación de arquitecturas TIC garantizando la disponibilidad, confiabilidad e integración de los servicios tecnológicos, evaluando componentes críticos y proponiendo mejoras en la distribución de cargas.</li>
+                <li>Identifiqué alrededor de 12 oportunidades de mejora en escalabilidad y disponibilidad de la plataforma, mediante el análisis continuo de indicadores de infraestructura.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+<!-- 07 — Formación -->
+    <section id="formacion" class="section formacion" aria-labelledby="formacion-title">
+      <div class="container">
+        <header class="section-header">
+                    <h2 id="formacion-title" class="section-title">Formación</h2>
+        </header>
+        <div class="formacion-grid">
+          <div class="formation-item">
+            <span class="formation-year">2020 - 2025</span>
+            <div class="formation-details">
+              <h4>Universidad Piloto de Colombia</h4>
+              <p class="company-name">Ingeniería de Sistemas</p>
+              <ul class="responsibilities">
+                <li>Título profesional: Ingeniero de Sistemas</li>
+                <li>Especialización en Arquitectura de Software</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+<!-- 08 — Certificaciones e insignias -->
+    <section id="certificaciones" class="section certificaciones" aria-labelledby="certificaciones-title">
+      <div class="container">
+        <header class="section-header">
+                    <h2 id="certificaciones-title" class="section-title">Certificaciones e insignias</h2>
+        </header>
+        <div class="cert-grid">
+          <article class="cert-card cert-card-featured">
+            <div class="cert-header">
+              <span class="cert-issuer"><span class="cert-logo" aria-hidden="true"><img src="icons/microsoft.svg" alt="" width="16" height="16" loading="lazy" decoding="async"></span>Microsoft · Coursera</span>
+              <span class="cert-year">2026</span>
+            </div>
+            <h3 class="cert-title">Python Development</h3>
+            <p class="cert-type">Professional Certificate</p>
+            <p class="cert-description">Programa de 6 cursos: fundamentos de Python, análisis y visualización de datos, automatización y scripting, desarrollo web, técnicas avanzadas y proyecto final.</p>
+            <a href="https://coursera.org/verify/professional-cert/5O5ZPOQUSEWU" class="cert-verify" target="_blank" rel="noopener">Verificar credencial ↗</a>
+          </article>
+
+          <article class="cert-card">
+            <div class="cert-header">
+              <span class="cert-issuer"><span class="cert-logo" aria-hidden="true"><img src="icons/google.svg" alt="" width="16" height="16" loading="lazy" decoding="async"></span>Google · Coursera</span>
+              <span class="cert-year">2026</span>
+            </div>
+            <h3 class="cert-title">AI Essentials</h3>
+            <p class="cert-type">Insignia verificada</p>
+            <p class="cert-description">Fundamentos de IA aplicada al trabajo: herramientas, prompting y uso responsable de modelos.</p>
+            <a href="https://www.credly.com/go/vP3Am1Fq" class="cert-verify" target="_blank" rel="noopener">Verificar credencial ↗</a>
+          </article>
+
+          <article class="cert-card">
+            <div class="cert-header">
+              <span class="cert-issuer"><span class="cert-logo" aria-hidden="true"><img src="icons/claude.svg" alt="" width="16" height="16" loading="lazy" decoding="async"></span>Claude Academy</span>
+              <span class="cert-year">2026</span>
+            </div>
+            <h3 class="cert-title">Claude 101</h3>
+            <p class="cert-type">Insignia</p>
+            <p class="cert-description">Fundamentos de Claude: capacidades, límites y patrones de interacción efectiva.</p>
+            <a href="https://academy.claude.com/verify/1b1d080ab827645faf7f81c1a0050ce1" class="cert-verify" target="_blank" rel="noopener">Verificar insignia ↗</a>
+          </article>
+
+          <article class="cert-card">
+            <div class="cert-header">
+              <span class="cert-issuer"><span class="cert-logo" aria-hidden="true"><img src="icons/claude.svg" alt="" width="16" height="16" loading="lazy" decoding="async"></span>Claude Academy</span>
+              <span class="cert-year">2026</span>
+            </div>
+            <h3 class="cert-title">Claude Code 101</h3>
+            <p class="cert-type">Insignia</p>
+            <p class="cert-description">Uso de agentes de código para desarrollo asistido: flujos de trabajo, edición y revisión.</p>
+            <a href="https://academy.claude.com/verify/7e68aa4f8cb5d9963316afed4c5f77c7" class="cert-verify" target="_blank" rel="noopener">Verificar insignia ↗</a>
+          </article>
+
+          <article class="cert-card">
+            <div class="cert-header">
+              <span class="cert-issuer"><span class="cert-logo" aria-hidden="true"><img src="icons/claude.svg" alt="" width="16" height="16" loading="lazy" decoding="async"></span>Claude Academy</span>
+              <span class="cert-year">2026</span>
+            </div>
+            <h3 class="cert-title">Introduction to Claude Cowork</h3>
+            <p class="cert-type">Insignia</p>
+            <p class="cert-description">Colaboración con IA en flujos de trabajo compartidos y orquestación de tareas.</p>
+            <a href="https://academy.claude.com/verify/deac7e0d88ac6ccf019037d08dfa6779" class="cert-verify" target="_blank" rel="noopener">Verificar insignia ↗</a>
+          </article>
+
+          <article class="cert-card">
+            <div class="cert-header">
+              <span class="cert-issuer"><span class="cert-logo" aria-hidden="true"><img src="icons/claude.svg" alt="" width="16" height="16" loading="lazy" decoding="async"></span>Claude Academy</span>
+              <span class="cert-year">2026</span>
+            </div>
+            <h3 class="cert-title">Introduction to Claude TAG</h3>
+            <p class="cert-type">Insignia</p>
+            <p class="cert-description">Trabajo con agentes guiados por herramientas y automatización de procesos.</p>
+            <a href="https://academy.claude.com/verify/6a7a9b1f12e35b8a9ffd9c401e3182ef" class="cert-verify" target="_blank" rel="noopener">Verificar insignia ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    
+    <div class="section-divider"></div>
+<!-- 08 — Contacto -->
+    <section id="contacto" class="section contacto" aria-labelledby="contacto-title">
+      <div class="container">
+        <header class="section-header">
+                    <h2 id="contacto-title" class="section-title">Contacto</h2>
+        </header>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <p>Interesado en una conversación sobre un proyecto, pasantía o colaboración. Escríbeme y con gusto respondo.</p>
+            <ul class="contact-methods">
+              <li class="contact-item">
+                <span class="contact-icon">✉</span>
+                <div>
+                  <span class="contact-label">Email</span>
+                  <a href="mailto:acamicamacho@gmail.com" class="contact-value">acamicamacho@gmail.com</a>
+                </div>
+              </li>
+              <li class="contact-item">
+                <span class="contact-icon">📱</span>
+                <div>
+                  <span class="contact-label">Teléfono</span>
+                  <a href="tel:+573016539723" class="contact-value">+57 301 653 9723</a>
+                </div>
+              </li>
+              <li class="contact-item">
+                <span class="contact-icon">💻</span>
+                <div>
+                  <span class="contact-label">GitHub</span>
+                  <a href="https://github.com/acamilox" class="contact-value" target="_blank" rel="noopener">github.com/acamilox</a>
+                </div>
+              </li>
+              <li class="contact-item">
+                <span class="contact-icon">🔗</span>
+                <div>
+                  <span class="contact-label">LinkedIn</span>
+                  <a href="https://www.linkedin.com/in/andr%C3%A9s-camilo-camacho-labrador-05b034246/" class="contact-value" target="_blank" rel="noopener">Andrés Camilo Camacho</a>
+                </div>
+              </li>
+              <li class="contact-item">
+                <span class="contact-icon">📍</span>
+                <div>
+                  <span class="contact-label">Ubicación</span>
+                  <span class="contact-value">Bogotá, Colombia</span>
+                </div>
+              </li>
+              <li class="contact-item">
+                <span class="contact-icon">⏱</span>
+                <div>
+                  <span class="contact-label">Disponibilidad</span>
+                  <span class="contact-value">Inmediata</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <form class="contact-form" id="contact-form" action="mailto:acamicamacho@gmail.com" method="POST" enctype="text/plain" novalidate>
+            <div class="form-group">
+              <label for="name" class="form-label">Nombre</label>
+              <input type="text" id="name" name="name" class="form-input" required autocomplete="name" placeholder="Tu nombre completo">
+            </div>
+            <div class="form-group">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" id="email" name="email" class="form-input" required autocomplete="email" placeholder="tu@email.com">
+            </div>
+            <div class="form-group">
+              <label for="subject" class="form-label">Asunto</label>
+              <input type="text" id="subject" name="subject" class="form-input" required placeholder="Asunto del mensaje">
+            </div>
+            <div class="form-group">
+              <label for="message" class="form-label">Mensaje</label>
+              <textarea id="message" name="message" class="form-textarea" rows="5" required placeholder="Escribe tu mensaje..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Enviar mensaje</button>
+            <p id="form-status" class="form-status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <p class="footer-copyright">
+      © 2026 Andrés Camilo Camacho Labrador.
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'base',
+      themeVariables: {
+        darkMode: true,
+        background: '#151d28',
+        primaryColor: '#1b2634',
+        primaryTextColor: '#e8edf2',
+        primaryBorderColor: '#2d3e50',
+        secondaryColor: '#22303f',
+        secondaryTextColor: '#8b98a8',
+        tertiaryColor: '#151d28',
+        lineColor: '#00d4ff',
+        textColor: '#e8edf2',
+        fontSize: '14px'
+      },
+      fontFamily: '"JetBrains Mono", monospace',
+      securityLevel: 'strict',
+      flowchart: { curve: 'basis', htmlLabels: true },
+      class: { htmlLabels: true }
+    });
+  </script>
+</body>
+</html>
