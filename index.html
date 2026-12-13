@@ -11,7 +11,7 @@
       if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=8">
   <script src="script.js?v=5" defer></script>
 </head>
 <body>
@@ -22,6 +22,7 @@
         <a href="#hero" aria-current="location">Inicio</a>
         <a href="#sobre-mi">Sobre mí</a>
         <a href="#proyectos">Proyectos</a>
+        <a href="#arquitectura">Arquitectura</a>
         <a href="#experiencia">Experiencia</a>
         <a href="#stack">Stack</a>
         <a href="#formacion">Formación</a>
@@ -71,8 +72,9 @@
     <section class="wrap block" id="sobre-mi">
       <h2>Sobre mí</h2>
       <div>
-        <p>En soporte técnico aprendí a detectar tareas repetitivas que podía automatizar. En Social Medical Data desarrollé una mesa de ayuda web para registrar y dar seguimiento a unas 35 incidencias diarias.</p>
-        <p>Lo que más me interesa del backend es cómo se organizan y consultan los datos. En ese mismo proyecto, reestructuré el esquema de PostgreSQL y optimicé las consultas para reducir en cerca de un 30 % el tiempo de búsqueda de registros históricos.</p>
+        <p>Soy Ingeniero de Sistemas y Backend Developer enfocado en Python, FastAPI y PostgreSQL. Cuento con experiencia profesional en desarrollo de soluciones tecnológicas, automatización de procesos y arquitectura TIC.</p>
+        <p>Me apasiona transformar problemas complejos en soluciones eficientes, seguras y mantenibles, aplicando buenas prácticas de desarrollo de software.</p>
+        <p>Mi objetivo es seguir creciendo como desarrollador backend, fortaleciendo mis conocimientos en arquitectura de software, Cloud Computing y DevOps.</p>
       </div>
     </section>
 
@@ -121,6 +123,40 @@
       </div>
     </section>
 
+    <section class="wrap block" id="arquitectura">
+      <h2>Diagramas de arquitectura</h2>
+        <details open>
+          <summary>Autenticación JWT <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <ol class="flow" aria-label="Flujo de Autenticación JWT">
+            <li><svg aria-hidden="true"><use href="#i-terminal"/></svg><strong>Cliente</strong>Envía credenciales</li>
+            <li><svg aria-hidden="true"><use href="#i-code-xml"/></svg><strong>FastAPI</strong>Procesa el inicio de sesión</li>
+            <li><svg aria-hidden="true"><use href="#i-database"/></svg><strong>PostgreSQL</strong>Devuelve el hash y el rol</li>
+            <li><svg aria-hidden="true"><use href="#i-code-xml"/></svg><strong>FastAPI</strong>Verifica con bcrypt y emite el JWT</li>
+          </ol>
+          <p>Si las credenciales son válidas, el cliente recibe un token con caducidad para acceder a las rutas protegidas.</p>
+        </details>
+        <details>
+          <summary>Task Manager API <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <ol class="flow" aria-label="Flujo de Task Manager API">
+            <li><svg aria-hidden="true"><use href="#i-terminal"/></svg><strong>Cliente</strong>Envía una tarea</li>
+            <li><svg aria-hidden="true"><use href="#i-code-xml"/></svg><strong>FastAPI</strong>Valida con Pydantic</li>
+            <li><svg aria-hidden="true"><use href="#i-code-xml"/></svg><strong>Capa CRUD</strong>Usa SQLAlchemy</li>
+            <li><svg aria-hidden="true"><use href="#i-database"/></svg><strong>SQLite</strong>Guarda la tarea</li>
+          </ol>
+          <p>La API devuelve la tarea creada al cliente. El esquema de entrada y el modelo de persistencia se definen por separado.</p>
+        </details>
+        <details>
+          <summary>URL Shortener API <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <ol class="flow" aria-label="Flujo de URL Shortener API">
+            <li><svg aria-hidden="true"><use href="#i-terminal"/></svg><strong>Navegador</strong>Solicita un enlace corto</li>
+            <li><svg aria-hidden="true"><use href="#i-code-xml"/></svg><strong>FastAPI</strong>Extrae el código</li>
+            <li><svg aria-hidden="true"><use href="#i-database"/></svg><strong>SQLite</strong>Consulta el destino y registra la visita</li>
+            <li><svg aria-hidden="true"><use href="#i-terminal"/></svg><strong>Navegador</strong>Sigue la redirección 301</li>
+          </ol>
+          <p>FastAPI consulta el enlace mediante SQLAlchemy y devuelve la dirección original en la cabecera Location.</p>
+        </details>
+    </section>
+
     <section class="wrap block" id="experiencia">
       <h2>Experiencia profesional</h2>
       <div class="job">
@@ -152,6 +188,7 @@
         <div><dt><svg aria-hidden="true"><use href="#i-database"/></svg> Datos</dt><dd>SQL, PostgreSQL, SQLite, SQL Server, MariaDB, MongoDB</dd></div>
         <div><dt><svg aria-hidden="true"><use href="#i-cloud"/></svg> Infraestructura</dt><dd>Docker, Docker Compose, Azure, GitHub Actions</dd></div>
         <div><dt><svg aria-hidden="true"><use href="#i-terminal"/></svg> Herramientas</dt><dd>Git, Linux, Bash, Postman, Swagger UI</dd></div>
+        <div><dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M10 4 12 11 19 13 12 15 10 22 8 15 1 13 8 11Z M19 1 20 4 23 5 20 6 19 9 18 6 15 5 18 4Z"/></svg> IA y automatización</dt><dd>OpenClaw, OpenCode, Codex, ChatGPT, Pi, Gemini</dd></div>
       </dl>
     </section>
 

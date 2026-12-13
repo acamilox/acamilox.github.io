@@ -57,12 +57,12 @@ nav { min-height: 74px; gap: 16px }
 #theme:hover { color: var(--blue) }
 #theme[aria-pressed="false"] svg:last-child,
 #theme[aria-pressed="true"] svg:first-child { display: none }
-#links { gap: clamp(14px, 1.5vw, 24px); font-weight: 500; font-size: 15px }
+#links { gap: clamp(12px, 1.1vw, 18px); font-weight: 500; font-size: 14px }
 #links a { white-space: nowrap; position: relative; padding: 12px 0 }
 [aria-current]::after { content: ""; position: absolute; bottom: 4px; width: 100%; height: 2px; background: currentColor }
 .button { padding: 12px 21px; border: 1px solid #bcc9df; border-radius: 9px; color: var(--text); font: 600 16px/1.4 Space; justify-content: center }
 .button:hover { border-color: var(--blue); background: #eaf0ff; color: var(--blue) }
-.cv { font-size: 14px; padding: 9px 16px; color: var(--blue); border-color: #b6c9f8 }
+.cv { white-space: nowrap; font-size: 14px; padding: 9px 16px; color: var(--blue); border-color: #b6c9f8 }
 .primary { color: white; background: var(--blue); border-color: transparent }
 .primary:hover { background: #163ea7; color: white }
 #menu { display: none }
@@ -132,6 +132,50 @@ summary { display: flex; justify-content: space-between; list-style: none; paddi
 summary::-webkit-details-marker { display: none }
 [open] summary svg { transform: rotate(180deg) }
 
+/* Flujos de las APIs */
+#arquitectura h2 { margin-bottom: 28px }
+#arquitectura summary { padding: 18px 0; color: var(--text); font-size: 19px }
+#arquitectura summary:hover, #arquitectura summary svg, .flow svg { color: var(--blue) }
+.flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 38px; list-style: none; padding: 0; margin: 4px 0 16px }
+.flow li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 8px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 12px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.flow svg { width: 25px; height: 25px }
+.flow li + li::before {
+  content: "→";
+  position: absolute;
+  left: -39px;
+  width: 38px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--blue);
+  font: 22px var(--mono);
+}
+#arquitectura p { margin: 0 0 26px }
+@media (max-width: 800px) {
+  .flow { grid-template-columns: 1fr; gap: 30px }
+  .flow li { padding: 14px; grid-template-columns: 36px 1fr; text-align: left; justify-items: start; gap: 4px }
+  .flow svg { grid-row: span 2; align-self: center }
+  .flow li + li::before { left: 8px; top: -16px; text-align: center; transform: translateY(-50%) rotate(90deg) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flow li { animation: enter .35s ease-out backwards }
+  .flow li:nth-child(2) { animation-delay: 70ms }
+  .flow li:nth-child(3) { animation-delay: 140ms }
+  .flow li:nth-child(4) { animation-delay: 210ms }
+}
+
 /* Trayectoria y contacto */
 .job, dl div { display: grid; grid-template-columns: 30% auto; margin-top: 36px; gap: 18px }
 .job > :first-child { font: 14px/2 var(--mono) }
@@ -176,7 +220,7 @@ footer { border-top: 1px solid var(--line); padding-block: 22px }
   html { scroll-behavior: smooth }
   a, button { transition: color .16s, background-color .16s, border-color .16s, translate .2s, scale .2s }
 }
-@media (max-width: 1130px) {
+@media (max-width: 1200px) {
   .wrap { width: 90% }
   .bio { font-size: 17px }
   .projects { gap: 12px }
@@ -185,7 +229,7 @@ footer { border-top: 1px solid var(--line); padding-block: 22px }
   .tags li { padding: 4px; font-size: 11px }
   h3 { font-size: 21px }
 }
-@media (max-width: 1130px) {
+@media (max-width: 1200px) {
   nav { min-height: 64px; flex-wrap: wrap; gap: 14px }
   #theme { margin-left: 0 }
   .cv { margin-left: auto; padding: 8px 12px }
@@ -268,7 +312,7 @@ footer { border-top: 1px solid var(--line); padding-block: 22px }
     .projects article:hover .cover { transform: scale(1.04) }
     .button:hover { translate: 0 -2px }
   }
-  @media (max-width: 1130px) {
+  @media (max-width: 1200px) {
     .open #links { animation-duration: .18s }
   }
   .projects .entered { animation: enter .48s ease-out backwards }
