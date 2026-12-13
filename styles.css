@@ -79,11 +79,7 @@ h1, h2, h3, strong, dt { color: var(--text); margin: 0; line-height: 1.15 }
 h1 { font-size: clamp(46px, 5.65vw, 76px); letter-spacing: -.07em; margin: 16px 0 5px }
 .role { font-size: clamp(22px, 2.44vw, 33px); color: var(--blue); font-weight: 600; letter-spacing: -.04em; line-height: 1.3; margin: 0 }
 .bio { text-align: justify; max-width: 535px; font-size: 18px; margin: 21px 0 29px; text-wrap: pretty }
-.actions, .social { display: flex; align-items: center; flex-wrap: wrap; gap: 14px }
-.social { margin-top: 28px; gap: 21px }
-.social a { min-height: 32px; gap: 5px }
-#hero .social a { font-size: 18px }
-.social span { display: inline-flex; font-size: 14px; gap: 7px; align-items: center; border-left: 1px solid #c3cde1; padding-left: 20px; line-height: 1.35 }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px }
 .visual { display: grid; place-items: center; transform: translateX(4%) }
 .portrait {
   width: 69%;
@@ -211,9 +207,11 @@ dt { font-size: 18px; gap: 14px }
 .credentials strong { font-size: 17px }
 .credentials svg { margin-left: auto; color: var(--blue) }
 .credentials a:hover strong { color: var(--blue) }
-.channels { display: flex; align-items: center; gap: 20px; margin: 24px 0 16px }
-.channels > * { display: grid; place-items: center; width: 46px; height: 46px }
-.channels svg { width: 34px; height: 34px }
+.channels { display: flex; flex-wrap: wrap; align-items: center; gap: 16px clamp(10px, 3vw, 20px); margin-top: 24px }
+.channels a { display: grid; place-items: center; width: 46px; height: 46px }
+.channels a svg { width: 34px; height: 34px }
+.location { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 24px; font-size: 14px }
+.location svg { color: var(--blue) }
 .channels a:hover { background: var(--panel); border-radius: 10px }
 footer { border-top: 1px solid var(--line); padding-block: 22px }
 @media (prefers-reduced-motion: no-preference) {
@@ -256,9 +254,7 @@ footer { border-top: 1px solid var(--line); padding-block: 22px }
   h1 { font-size: clamp(33px, 10.4vw, 58px); margin-top: 10px }
   .role { font-size: clamp(19px, 5.65vw, 28px) }
   .bio { margin: 16px auto 22px; font-size: 16px }
-  .intro .actions, .intro .social { justify-content: center }
-  .social { gap: 15px; margin-top: 20px }
-  .social span { padding-left: 14px; font-size: 13px }
+  .intro .actions { justify-content: center }
   .block { padding-block: 40px }
   .job, dl div, article { display: block }
   dd, .job > :last-child { margin-top: 8px }
@@ -296,7 +292,6 @@ footer { border-top: 1px solid var(--line); padding-block: 22px }
   .intro-copy .role { animation-delay: 70ms }
   .intro-copy .bio { animation-delay: 140ms }
   .intro-copy .actions { animation-delay: 210ms }
-  .intro-copy .social { animation-delay: 280ms }
   .portrait { animation: portrait-in .7s ease-out backwards }
   #theme svg { animation: rotate-icon .32s ease-out }
   [aria-current]::after { animation: underline .25s ease-out }
