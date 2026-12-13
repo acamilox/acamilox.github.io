@@ -200,18 +200,22 @@ img { max-width: 100%; height: auto; display: block; }
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
-/* Nombre completo en un solo renglón: escala ajustada a la longitud del nombre */
 .hero-name {
   display: block;
-  font-size: clamp(1.4rem, 0.9rem + 2.6vw, 2.5rem);
-  white-space: nowrap;
+  font-size: clamp(1.1rem, 0.7rem + 3.5vw, 2.5rem);
+  line-height: 1.1;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 .hero-role {
   display: block;
   font-weight: 400;
-  font-size: clamp(1.2rem, 0.95rem + 1.7vw, 1.8rem);
+  font-size: clamp(1rem, 0.85rem + 1.8vw, 1.8rem);
   color: var(--fg-muted);
   margin-top: var(--space-3);
+  line-height: 1.2;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .hero-description {
@@ -909,9 +913,9 @@ img { max-width: 100%; height: auto; display: block; }
   
   .nav-brand { font-size: var(--text-base); }
   
-  .hero-name { font-size: clamp(1.2rem, 1rem + 3vw, 1.8rem); }
-  .hero-role { font-size: clamp(1rem, 0.9rem + 1.5vw, 1.4rem); }
-  .hero-description { font-size: var(--text-base); }
+  .hero-name { font-size: clamp(1rem, 0.85rem + 3.5vw, 1.5rem); }
+  .hero-role { font-size: clamp(0.875rem, 0.8rem + 1.5vw, 1.2rem); }
+  .hero-description { font-size: var(--text-sm); }
   
   .tech-name { font-size: 0.65rem; }
   
@@ -920,6 +924,17 @@ img { max-width: 100%; height: auto; display: block; }
   .contact-form { padding: var(--space-4); }
   
   .footer-copyright { font-size: 0.7rem; }
+}
+
+@media (max-width: 360px) {
+  .hero-name { font-size: clamp(0.95rem, 0.8rem + 3vw, 1.3rem); }
+  .hero-role { font-size: clamp(0.8rem, 0.75rem + 1.2vw, 1.1rem); }
+  .hero-description { font-size: var(--text-xs); }
+  
+  .tech-icon { width: 44px; height: 44px; }
+  .tech-name { font-size: 0.6rem; }
+  
+  .section { padding: var(--space-5) var(--space-3); }
 }
 
 /* ==========================================================================
