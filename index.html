@@ -1,583 +1,280 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Andrés Camilo Camacho Labrador - Junior Backend Developer">
-  <title>Andrés Camacho | Backend Developer</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css"> 
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Andrés Camilo Camacho Labrador, desarrollador backend junior en Bogotá. Proyectos de APIs REST con Python y FastAPI, experiencia con PostgreSQL y contacto.">
+  <title>Andrés Camacho | Desarrollador Backend Junior</title>
+  <link rel="icon" href="favicon.svg">
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script src="script.js?v=5" defer></script>
 </head>
 <body>
-  <!-- Background canvas - single ambient motion -->
-  <canvas id="bg-canvas" aria-hidden="true"></canvas>
-  
-  <!-- Header / Navigation -->
-  <header class="header" role="banner">
-    <nav class="nav" aria-label="Navegación principal">
-      <a href="#hero" class="nav-brand" aria-label="Inicio"></a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú">
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
+  <a class="skip" href="#hero">Saltar al contenido</a>
+  <header>
+    <nav class="wrap" aria-label="Principal">
+      <div id="links">
+        <a href="#hero" aria-current="location">Inicio</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#stack">Stack</a>
+        <a href="#formacion">Formación</a>
+        <a href="#certificaciones">Certificados</a>
+        <a href="#insignias">Insignias</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+      <button id="theme" hidden aria-label="Tema oscuro" aria-pressed="false">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+          <path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+        </svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+        </svg>
       </button>
-      <ul id="nav-menu" class="nav-menu" role="menubar">
-        <li role="none"><a href="#hero" class="nav-link" role="menuitem" data-section="hero">Inicio</a></li>
-        <li role="none"><a href="#sobre-mi" class="nav-link" role="menuitem" data-section="sobre-mi">Sobre mí</a></li>
-        <li role="none"><a href="#stack" class="nav-link" role="menuitem" data-section="stack">Stack</a></li>
-        <li role="none"><a href="#proyectos" class="nav-link" role="menuitem" data-section="proyectos">Proyectos</a></li>
-        <li role="none"><a href="#diagramas" class="nav-link" role="menuitem" data-section="diagramas">Diagramas</a></li>
-        <li role="none"><a href="#experiencia" class="nav-link" role="menuitem" data-section="experiencia">Experiencia</a></li>
-        <li role="none"><a href="#formacion" class="nav-link" role="menuitem" data-section="formacion">Formación</a></li>
-        <li role="none"><a href="#certificaciones" class="nav-link" role="menuitem" data-section="certificaciones">Certificaciones</a></li>
-        <li role="none"><a href="#contacto" class="nav-link" role="menuitem" data-section="contacto">Contacto</a></li>
-      </ul>
+      <a class="button cv" href="CV-Andres-Camacho-Labrador.pdf" download><svg aria-hidden="true"><use href="#i-download"/></svg> Descargar CV</a>
+      <button id="menu" aria-label="Menú de navegación" aria-controls="links" aria-expanded="false" hidden><svg aria-hidden="true"><use href="#i-menu"/></svg> <svg aria-hidden="true"><use href="#i-x"/></svg></button>
     </nav>
   </header>
-
-  <!-- Main Content -->
-  <main role="main">
-    <!-- 01 — Hero -->
-    <section id="hero" class="section hero" aria-labelledby="hero-title">
-      <div class="container">
-        <div class="hero-grid">
-          <div class="hero-content">
-            <h1 id="hero-title" class="hero-title">
-              <span class="hero-name">Andrés Camilo Camacho Labrador</span>
-              <br>
-              <span class="hero-role">Backend Developer Junior</span>
-            </h1>
-            <p class="hero-description">
-              Backend Junior Python Developer | IT Incident Manager | Azure Cloud
-            </p>
-            <div class="hero-actions">
-              <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
-              <a href="CV-Andres-Camacho-Labrador.pdf" class="btn btn-secondary" download>Descargar CV</a>
-              <a href="https://www.linkedin.com/in/andr%C3%A9s-camilo-camacho-labrador-05b034246/" class="btn btn-secondary" target="_blank" rel="noopener">LinkedIn</a>
-            </div>
+  <main>
+    <section id="hero">
+      <div class="wrap intro">
+        <div id="sobre-mi">
+          <h1>Andrés Camacho</h1>
+          <p class="role">Desarrollador Backend Junior</p>
+          <p class="bio">Ingeniero de sistemas con enfoque en la automatización de procesos, desarrollo de APIs e integración de servicios mediante arquitecturas cliente-servidor.</p>
+          <div class="actions">
+            <a class="button primary" href="#proyectos">Ver proyectos <svg aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+            <a class="button" href="#contacto"><svg aria-hidden="true"><use href="#i-mail"/></svg> Contactarme</a>
           </div>
-          <div class="hero-visual">
-            <a href="https://www.linkedin.com/in/andr%C3%A9s-camilo-camacho-labrador-05b034246/" class="hero-photo" target="_blank" rel="noopener" aria-label="Ver perfil de LinkedIn">
-              <img src="perfil.jpg" alt="Foto de perfil de Andrés Camilo Camacho Labrador" width="280" height="280">
+          <div class="social">
+            <a href="https://github.com/acamilox" aria-label="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
+            <a href="https://www.linkedin.com/in/andr%C3%A9s-camilo-camacho-labrador-05b034246/" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+            <a href="mailto:acamicamacho@gmail.com" aria-label="Correo electrónico"><svg aria-hidden="true"><use href="#i-mail"/></svg></a>
+            <span><svg aria-hidden="true"><use href="#i-map-pin"/></svg> Bogotá, Colombia</span>
+          </div>
+        </div>
+        <div class="visual">
+          <div class="portrait">
+            <img src="perfil.jpg" width="800" height="800" alt="Andrés Camilo Camacho Labrador">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap block" id="proyectos">
+      <h2>Proyectos destacados</h2>
+      <div class="projects">
+        <article>
+          <img class="cover" src="icons/shield-check.svg" alt="">
+          <div class="copy">
+            <h3>Autenticación JWT</h3>
+            <p>Registro e inicio de sesión con permisos distintos para usuarios y administradores.</p>
+            <ul class="tags"><li>FastAPI</li><li>PostgreSQL</li><li>Docker</li></ul>
+            <a class="repo" href="https://github.com/acamilox/API-de-Autenticacion-con-JWT" aria-label="Ver código de Autenticación JWT en GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg> Ver código <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            <details>
+              <summary>Detalles técnicos <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+              <p>Usé bcrypt para guardar hashes de las contraseñas y configuré la expiración de los tokens JWT. Con Docker Compose se levantan la API y la base de datos juntas.</p>
+            </details>
+          </div>
+        </article>
+        <article>
+          <img class="cover" src="icons/list-checks.svg" alt="">
+          <div class="copy">
+            <h3>Task Manager API</h3>
+            <p>Gestión de tareas con operaciones CRUD y documentación interactiva en Swagger.</p>
+            <ul class="tags"><li>FastAPI</li><li>SQLAlchemy</li><li>SQLite</li></ul>
+            <a class="repo" href="https://github.com/acamilox/Task-Manager-API" aria-label="Ver código de Task Manager API en GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg> Ver código <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            <details>
+              <summary>Detalles técnicos <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+              <p>Separé los modelos de datos, los esquemas y las operaciones CRUD. Pydantic valida los datos de entrada y SQLAlchemy gestiona la persistencia en SQLite.</p>
+            </details>
+          </div>
+        </article>
+        <article>
+          <img class="cover" src="icons/link.svg" alt="">
+          <div class="copy">
+            <h3>URL Shortener API</h3>
+            <p>Servicio que convierte enlaces largos en URLs cortas, redirige al destino y registra las visitas.</p>
+            <ul class="tags"><li>Python</li><li>FastAPI</li><li>SQLite</li></ul>
+            <a class="repo" href="https://github.com/acamilox/URL-Shortener-API" aria-label="Ver código de URL Shortener API en GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg> Ver código <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            <details>
+              <summary>Detalles técnicos <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+              <p>Validé las URLs con Pydantic y generé códigos alfanuméricos con secrets. La API busca el destino en SQLite mediante SQLAlchemy y responde con una redirección HTTP 301.</p>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap block" id="experiencia">
+      <h2>Experiencia profesional</h2>
+      <div class="job">
+        <div>Dic 2024 – Jun 2026</div>
+        <div>
+          <h3>Ingeniero de soporte y desarrollo</h3>
+          <p class="company">Social Medical Data</p>
+          <ul>
+            <li>Desarrollé una mesa de ayuda web que automatizó el registro, seguimiento y cierre de unas <strong>35 incidencias diarias</strong>. El equipo resolvía cerca del 92 % en primera línea.</li>
+            <li>Reduje en cerca de un <strong>30 %</strong> el tiempo de consulta de históricos al reestructurar el esquema de PostgreSQL y optimizar las consultas SQL.</li>
+            <li>Rediseñé el proceso de priorización y escalamiento de incidencias. Los tiempos de respuesta bajaron alrededor de un <strong>40 %</strong>.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <div>May 2024 – Nov 2024</div>
+        <div>
+          <h3>Practicante de arquitectura TIC</h3>
+          <p class="company">Banco Agrario de Colombia</p>
+          <p>Analicé métricas de rendimiento y patrones de uso de la banca virtual. Identifiqué unas 12 oportunidades de mejora en disponibilidad y escalabilidad, y propuse ajustes en la distribución de carga.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap block" id="stack">
+      <h2>Stack tecnológico</h2>
+      <dl>
+        <div><dt><svg aria-hidden="true"><use href="#i-code-xml"/></svg> Backend</dt><dd>Python, FastAPI, Pydantic, SQLAlchemy, JWT, OpenAPI</dd></div>
+        <div><dt><svg aria-hidden="true"><use href="#i-database"/></svg> Datos</dt><dd>SQL, PostgreSQL, SQLite, SQL Server, MariaDB, MongoDB</dd></div>
+        <div><dt><svg aria-hidden="true"><use href="#i-cloud"/></svg> Infraestructura</dt><dd>Docker, Docker Compose, Azure, GitHub Actions</dd></div>
+        <div><dt><svg aria-hidden="true"><use href="#i-terminal"/></svg> Herramientas</dt><dd>Git, Linux, Bash, Postman, Swagger UI</dd></div>
+      </dl>
+    </section>
+
+    <section class="wrap block" id="formacion">
+      <h2>Formación académica</h2>
+      <div class="education">
+        <h3>Ingeniería de Sistemas</h3>
+        <p class="university">Universidad Piloto de Colombia · Girardot <span>2020 – 2025</span></p>
+        <p>Mi formación en Ingeniería de Sistemas me dio una base en programación, diseño de bases de datos y arquitectura de software. Hoy aplico esos conocimientos al desarrollo de APIs REST, la integración de servicios y la automatización de procesos. En mis proyectos con Python y FastAPI, valido los datos de entrada con Pydantic y documento los endpoints con OpenAPI.</p>
+        <p><strong>Idiomas</strong> · Español nativo e inglés B2</p>
+      </div>
+      <section class="credentials" id="certificaciones">
+        <h2>Certificados</h2>
+        <ul>
+          <li>
+            <a href="https://coursera.org/verify/professional-cert/5O5ZPOQUSEWU">
+              <img src="icons/microsoft.svg" width="30" height="30" alt="">
+              <span><strong>Python Development</strong><br>Microsoft</span>
+              <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
             </a>
-          </div>
-        </div>
-      </div>
+          </li>
+          <li>
+            <a href="https://www.credly.com/go/vP3Am1Fq">
+              <img src="icons/google.svg" width="30" height="30" alt="">
+              <span><strong>AI Essentials</strong><br>Google</span>
+              <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="credentials" id="insignias">
+        <h2>Insignias</h2>
+        <ul>
+          <li>
+            <a href="https://academy.claude.com/verify/1b1d080ab827645faf7f81c1a0050ce1">
+              <img src="icons/claude.svg" width="30" height="30" alt="">
+              <span><strong>Claude 101</strong><br>Claude Academy</span>
+              <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://academy.claude.com/verify/7e68aa4f8cb5d9963316afed4c5f77c7">
+              <img src="icons/claude.svg" width="30" height="30" alt="">
+              <span><strong>Claude Code 101</strong><br>Claude Academy</span>
+              <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://academy.claude.com/verify/deac7e0d88ac6ccf019037d08dfa6779">
+              <img src="icons/claude.svg" width="30" height="30" alt="">
+              <span><strong>Introduction to Claude Cowork</strong><br>Claude Academy</span>
+              <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://academy.claude.com/verify/6a7a9b1f12e35b8a9ffd9c401e3182ef">
+              <img src="icons/claude.svg" width="30" height="30" alt="">
+              <span><strong>Introduction to Claude TAG</strong><br>Claude Academy</span>
+              <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </a>
+          </li>
+        </ul>
+      </section>
     </section>
 
-    
-    <div class="section-divider"></div>
-<!-- 02 — Sobre mí -->
-    <section id="sobre-mi" class="section sobre-mi" aria-labelledby="sobre-mi-title">
-      <div class="container">
-        <header class="section-header">
-          <h2 id="sobre-mi-title" class="section-title">Sobre mí</h2>
-        </header>
-        <div class="content-main">
-          <p class="lead">
-              Ingeniero de Sistemas (Universidad Piloto de Colombia) con experiencia construyendo APIs REST con Python y FastAPI, integración con PostgreSQL, automatización de procesos y aplicaciones backend escalables. También con conocimientos en Docker, Git, administración de Azure y buenas prácticas como SOLID y Clean Code. Vengo del mundo del soporte y la mesa de ayuda: automatizar lo que otros veían como tareas manuales. Hoy me enfoco en backend, APIs y la combinación de inteligencia artificial con automatización para resolver problemas reales.
-            </p>
-        </div>
-      </div>
-    </section>
-
-    
-    <div class="section-divider"></div>
-<!-- 03 — Stack tecnológico -->
-    <section id="stack" class="section stack" aria-labelledby="stack-title">
-      <div class="container">
-        <header class="section-header">
-          <h2 id="stack-title" class="section-title">Stack tecnológico</h2>
-        </header>
-        <div class="stack-grid">
-          <div class="tech-item" data-tech="python">
-            <img src="https://skillicons.dev/icons?i=python" alt="Python" class="tech-icon">
-            <span class="tech-name">Python</span>
-          </div>
-          <div class="tech-item" data-tech="fastapi">
-            <img src="https://skillicons.dev/icons?i=fastapi" alt="FastAPI" class="tech-icon">
-            <span class="tech-name">FastAPI</span>
-          </div>
-
-          <div class="tech-item" data-tech="postgres">
-            <img src="https://skillicons.dev/icons?i=postgres" alt="PostgreSQL" class="tech-icon">
-            <span class="tech-name">PostgreSQL</span>
-          </div>
-          <div class="tech-item" data-tech="mysql">
-            <img src="https://skillicons.dev/icons?i=mysql" alt="MySQL" class="tech-icon">
-            <span class="tech-name">MySQL</span>
-          </div>
-          <div class="tech-item" data-tech="mongodb">
-            <img src="https://skillicons.dev/icons?i=mongodb" alt="MongoDB" class="tech-icon">
-            <span class="tech-name">MongoDB</span>
-          </div>
-          <div class="tech-item" data-tech="sqlite">
-            <img src="https://skillicons.dev/icons?i=sqlite" alt="SQLite" class="tech-icon">
-            <span class="tech-name">SQLite</span>
-          </div>
-          <div class="tech-item" data-tech="sqlserver">
-            <img src="icons/sqlserver.svg" alt="SQL Server" class="tech-icon" width="56" height="56" decoding="async" loading="lazy">
-            <span class="tech-name">SQL Server</span>
-          </div>
-          <div class="tech-item" data-tech="mariadb">
-            <img src="icons/mariadb.svg" alt="MariaDB" class="tech-icon" width="56" height="56" decoding="async" loading="lazy">
-            <span class="tech-name">MariaDB</span>
-          </div>
-          <div class="tech-item" data-tech="docker">
-            <img src="https://skillicons.dev/icons?i=docker" alt="Docker" class="tech-icon">
-            <span class="tech-name">Docker</span>
-          </div>
-          <div class="tech-item" data-tech="git">
-            <img src="https://skillicons.dev/icons?i=git" alt="Git" class="tech-icon">
-            <span class="tech-name">Git</span>
-          </div>
-          <div class="tech-item" data-tech="github">
-            <img src="https://skillicons.dev/icons?i=github" alt="GitHub" class="tech-icon">
-            <span class="tech-name">GitHub</span>
-          </div>
-          <div class="tech-item" data-tech="azure">
-            <img src="https://skillicons.dev/icons?i=azure" alt="Azure" class="tech-icon">
-            <span class="tech-name">Azure</span>
-          </div>
-          <div class="tech-item" data-tech="githubactions">
-            <img src="https://skillicons.dev/icons?i=githubactions" alt="GitHub Actions" class="tech-icon">
-            <span class="tech-name">GitHub Actions</span>
-          </div>
-          <div class="tech-item" data-tech="postman">
-            <img src="https://skillicons.dev/icons?i=postman" alt="Postman" class="tech-icon">
-            <span class="tech-name">Postman</span>
-          </div>
-          <div class="tech-item" data-tech="linux">
-            <img src="https://skillicons.dev/icons?i=linux" alt="Linux" class="tech-icon">
-            <span class="tech-name">Linux</span>
-          </div>
-          <div class="tech-item" data-tech="bash">
-            <img src="https://skillicons.dev/icons?i=bash" alt="Bash" class="tech-icon">
-            <span class="tech-name">Bash</span>
-          </div>
-          <div class="tech-item" data-tech="vscode">
-            <img src="https://skillicons.dev/icons?i=vscode" alt="VS Code" class="tech-icon">
-            <span class="tech-name">VS Code</span>
-          </div>
-          <div class="tech-item" data-tech="opencode">
-            <img src="icons/opencode.svg" alt="OpenCode" class="tech-icon" width="56" height="56" decoding="async" loading="lazy">
-            <span class="tech-name">OpenCode</span>
-          </div>
-          <div class="tech-item" data-tech="claude">
-            <img src="icons/claude.svg" alt="Claude" class="tech-icon" width="56" height="56" decoding="async" loading="lazy">
-            <span class="tech-name">Claude</span>
-          </div>
-          <div class="tech-item" data-tech="codex">
-            <img src="icons/codex.svg" alt="Codex" class="tech-icon" width="56" height="56" decoding="async" loading="lazy">
-            <span class="tech-name">Codex</span>
-          </div>
-          <div class="tech-item" data-tech="openclaw">
-            <img src="icons/openclaw.svg" alt="OpenClaw" class="tech-icon" width="56" height="56" decoding="async" loading="lazy">
-            <span class="tech-name">OpenClaw</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="section-divider"></div>
-    <!-- 04 — Proyectos -->
-    <section id="proyectos" class="section proyectos" aria-labelledby="proyectos-title">
-      <div class="container">
-        <header class="section-header">
-          <h2 id="proyectos-title" class="section-title">Proyectos</h2>
-        </header>
-        <div class="projects-grid">
-          <article class="project-card template" aria-hidden="true">
-            <div class="project-header">
-              <span class="project-tag">REST API</span>
-              <a href="#" class="project-link" aria-disabled="true">Repositorio ↗</a>
-            </div>
-            <h3 class="project-title">Nombre del proyecto</h3>
-            <p class="project-description">Descripción breve del proyecto, qué problema resuelve y su propósito principal.</p>
-            <div class="project-tech">
-              <span class="tech-badge">FastAPI</span>
-              <span class="tech-badge">PostgreSQL</span>
-              <span class="tech-badge">Docker</span>
-            </div>
-            <div class="project-features">
-              <strong>Qué resuelve</strong>
-              <ul class="feature-list">
-                <li>Funcionalidad principal implementada</li>
-                <li>Otra característica clave</li>
-                <li>Detalle técnico relevante</li>
-              </ul>
-            </div>
-            <a href="#" class="btn btn-primary btn-full" aria-disabled="true">Ver proyecto</a>
-          </article>
-          <article class="project-card template" aria-hidden="true">
-            <div class="project-header">
-              <span class="project-tag">Auth</span>
-              <a href="#" class="project-link" aria-disabled="true">Repositorio ↗</a>
-            </div>
-            <h3 class="project-title">Nombre del proyecto</h3>
-            <p class="project-description">Descripción breve del proyecto, qué problema resuelve y su propósito principal.</p>
-            <div class="project-tech">
-              <span class="tech-badge">FastAPI</span>
-              <span class="tech-badge">JWT</span>
-              <span class="tech-badge">bcrypt</span>
-            </div>
-            <div class="project-features">
-              <strong>Qué resuelve</strong>
-              <ul class="feature-list">
-                <li>Funcionalidad principal implementada</li>
-                <li>Otra característica clave</li>
-                <li>Detalle técnico relevante</li>
-              </ul>
-            </div>
-            <a href="#" class="btn btn-primary btn-full" aria-disabled="true">Ver proyecto</a>
-          </article>
-          <article class="project-card template" aria-hidden="true">
-            <div class="project-header">
-              <span class="project-tag">REST API</span>
-              <a href="#" class="project-link" aria-disabled="true">Repositorio ↗</a>
-            </div>
-            <h3 class="project-title">Nombre del proyecto</h3>
-            <p class="project-description">Descripción breve del proyecto, qué problema resuelve y su propósito principal.</p>
-            <div class="project-tech">
-              <span class="tech-badge">FastAPI</span>
-              <span class="tech-badge">SQLAlchemy</span>
-              <span class="tech-badge">Pydantic</span>
-            </div>
-            <div class="project-features">
-              <strong>Qué resuelve</strong>
-              <ul class="feature-list">
-                <li>Funcionalidad principal implementada</li>
-                <li>Otra característica clave</li>
-                <li>Detalle técnico relevante</li>
-              </ul>
-            </div>
-            <a href="#" class="btn btn-primary btn-full" aria-disabled="true">Ver proyecto</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05 — Diagramas arquitectura -->
-    <section id="diagramas" class="section diagramas" aria-labelledby="diagramas-title">
-      <div class="container">
-        <header class="section-header">
-                    <h2 id="diagramas-title" class="section-title">Diagramas de arquitectura</h2>
-        </header>
-        <div class="diagramas-grid">
-          <article class="diagram-item template" aria-hidden="true">
-            <h3>Nombre del diagrama</h3>
-            <div class="mermaid-diagram">
-<pre class="mermaid">
-erDiagram
-    ENTIDAD_A {
-      int id PK
-      string campo1
-      string campo2
-    }
-    ENTIDAD_B {
-      int id PK
-      int entidad_a_id FK
-      string campo3
-    }
-    ENTIDAD_A ||--o{ ENTIDAD_B : relacion
-</pre>
-            </div>
-          </article>
-          <article class="diagram-item template" aria-hidden="true">
-            <h3>Nombre del diagrama</h3>
-            <div class="mermaid-diagram">
-<pre class="mermaid">
-erDiagram
-    ENTIDAD_A {
-      int id PK
-      string campo1
-      string campo2
-    }
-    ENTIDAD_B {
-      int id PK
-      int entidad_a_id FK
-      string campo3
-    }
-    ENTIDAD_A ||--o{ ENTIDAD_B : relacion
-</pre>
-            </div>
-          </article>
-          <article class="diagram-item template" aria-hidden="true">
-            <h3>Nombre del diagrama</h3>
-            <div class="mermaid-diagram">
-<pre class="mermaid">
-erDiagram
-    ENTIDAD_A {
-      int id PK
-      string campo1
-      string campo2
-    }
-    ENTIDAD_B {
-      int id PK
-      int entidad_a_id FK
-      string campo3
-    }
-    ENTIDAD_A ||--o{ ENTIDAD_B : relacion
-</pre>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    
-    <div class="section-divider"></div>
-<!-- 06 — Experiencia -->
-    <section id="experiencia" class="section experiencia" aria-labelledby="experiencia-title">
-      <div class="container">
-        <header class="section-header">
-                    <h2 id="experiencia-title" class="section-title">Experiencia</h2>
-        </header>
-        <div class="formacion-grid">
-          <div class="formation-item">
-            <span class="formation-year">Diciembre 2024 - Junio 2026</span>
-            <div class="formation-details">
-              <h4>Ingeniero de Soporte y desarrollo</h4>
-              <p class="company-name">Social Medical Data, Bogotá</p>
-              <ul class="responsibilities">
-                <li>Desarrollé e implementé una plataforma web para la mesa de ayuda que automatizó el registro, seguimiento y cierre de incidencias, integrando tecnologías backend con base de datos PostgreSQL, procesando un promedio de 35 tickets diarios con cerca del 92 por ciento de resolución en primera línea.</li>
-                <li>Optimicé la trazabilidad y disponibilidad de la información de soporte, mediante la creación de consultas SQL optimizadas y la reestructuración del esquema de base de datos PostgreSQL, reduciendo los tiempos de consulta de históricos en cerca de un 30 por ciento.</li>
-                <li>Lideré el proceso de gestión de incidencias, reduciendo los tiempos de respuesta en la gestión de incidentes en aproximadamente un 40 por ciento, mediante el diseño e implementación de un nuevo modelo operativo de soporte TIC, optimizando los flujos de atención, priorización y escalamiento.</li>
-                <li>Aceleré la resolución de incidencias complejas y la entrega de mejoras al sistema, mediante la colaboración activa con equipos multidisciplinarios en sesiones de análisis técnico-funcional, aplicando metodologías ágiles (Scrum) con ciclos de entrega quincenales.</li>
-              </ul>
-            </div>
-          </div>
-          <div class="formation-item">
-            <span class="formation-year">Mayo 2024 - Noviembre 2024</span>
-            <div class="formation-details">
-              <h4>Practicante de Arquitectura TIC</h4>
-              <p class="company-name">Banco Agrario de Colombia, Bogotá</p>
-              <ul class="responsibilities">
-                <li>Contribuí al incremento de la eficiencia de la infraestructura tecnológica de banca virtual en cerca de un 15 por ciento, mediante el apoyo al diseño e implementación de arquitecturas TIC garantizando la disponibilidad, confiabilidad e integración de los servicios tecnológicos, evaluando componentes críticos y proponiendo mejoras en la distribución de cargas.</li>
-                <li>Identifiqué alrededor de 12 oportunidades de mejora en escalabilidad y disponibilidad de la plataforma, mediante el análisis continuo de indicadores de infraestructura.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="section-divider"></div>
-<!-- 07 — Formación -->
-    <section id="formacion" class="section formacion" aria-labelledby="formacion-title">
-      <div class="container">
-        <header class="section-header">
-                    <h2 id="formacion-title" class="section-title">Formación</h2>
-        </header>
-        <div class="formacion-grid">
-          <div class="formation-item">
-            <span class="formation-year">2020 - 2025</span>
-            <div class="formation-details">
-              <h4>Universidad Piloto de Colombia</h4>
-              <p class="company-name">Ingeniería de Sistemas</p>
-              <ul class="responsibilities">
-                <li>Título profesional: Ingeniero de Sistemas</li>
-                <li>Especialización en Arquitectura de Software</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="section-divider"></div>
-<!-- 08 — Certificaciones e insignias -->
-    <section id="certificaciones" class="section certificaciones" aria-labelledby="certificaciones-title">
-      <div class="container">
-        <header class="section-header">
-                    <h2 id="certificaciones-title" class="section-title">Certificaciones e insignias</h2>
-        </header>
-        <div class="cert-grid">
-          <article class="cert-card cert-card-featured">
-            <div class="cert-header">
-              <span class="cert-issuer"><span class="cert-logo" aria-hidden="true"><img src="icons/microsoft.svg" alt="" width="16" height="16" loading="lazy" decoding="async"></span>Microsoft · Coursera</span>
-              <span class="cert-year">2026</span>
-            </div>
-            <h3 class="cert-title">Python Development</h3>
-            <p class="cert-type">Professional Certificate</p>
-            <p class="cert-description">Programa de 6 cursos: fundamentos de Python, análisis y visualización de datos, automatización y scripting, desarrollo web, técnicas avanzadas y proyecto final.</p>
-            <a href="https://coursera.org/verify/professional-cert/5O5ZPOQUSEWU" class="cert-verify" target="_blank" rel="noopener">Verificar credencial ↗</a>
-          </article>
-
-          <article class="cert-card">
-            <div class="cert-header">
-              <span class="cert-issuer"><span class="cert-logo" aria-hidden="true"><img src="icons/google.svg" alt="" width="16" height="16" loading="lazy" decoding="async"></span>Google · Coursera</span>
-              <span class="cert-year">2026</span>
-            </div>
-            <h3 class="cert-title">AI Essentials</h3>
-            <p class="cert-type">Insignia verificada</p>
-            <p class="cert-description">Fundamentos de IA aplicada al trabajo: herramientas, prompting y uso responsable de modelos.</p>
-            <a href="https://www.credly.com/go/vP3Am1Fq" class="cert-verify" target="_blank" rel="noopener">Verificar credencial ↗</a>
-          </article>
-
-          <article class="cert-card">
-            <div class="cert-header">
-              <span class="cert-issuer"><span class="cert-logo" aria-hidden="true"><img src="icons/claude.svg" alt="" width="16" height="16" loading="lazy" decoding="async"></span>Claude Academy</span>
-              <span class="cert-year">2026</span>
-            </div>
-            <h3 class="cert-title">Claude 101</h3>
-            <p class="cert-type">Insignia</p>
-            <p class="cert-description">Fundamentos de Claude: capacidades, límites y patrones de interacción efectiva.</p>
-            <a href="https://academy.claude.com/verify/1b1d080ab827645faf7f81c1a0050ce1" class="cert-verify" target="_blank" rel="noopener">Verificar insignia ↗</a>
-          </article>
-
-          <article class="cert-card">
-            <div class="cert-header">
-              <span class="cert-issuer"><span class="cert-logo" aria-hidden="true"><img src="icons/claude.svg" alt="" width="16" height="16" loading="lazy" decoding="async"></span>Claude Academy</span>
-              <span class="cert-year">2026</span>
-            </div>
-            <h3 class="cert-title">Claude Code 101</h3>
-            <p class="cert-type">Insignia</p>
-            <p class="cert-description">Uso de agentes de código para desarrollo asistido: flujos de trabajo, edición y revisión.</p>
-            <a href="https://academy.claude.com/verify/7e68aa4f8cb5d9963316afed4c5f77c7" class="cert-verify" target="_blank" rel="noopener">Verificar insignia ↗</a>
-          </article>
-
-          <article class="cert-card">
-            <div class="cert-header">
-              <span class="cert-issuer"><span class="cert-logo" aria-hidden="true"><img src="icons/claude.svg" alt="" width="16" height="16" loading="lazy" decoding="async"></span>Claude Academy</span>
-              <span class="cert-year">2026</span>
-            </div>
-            <h3 class="cert-title">Introduction to Claude Cowork</h3>
-            <p class="cert-type">Insignia</p>
-            <p class="cert-description">Colaboración con IA en flujos de trabajo compartidos y orquestación de tareas.</p>
-            <a href="https://academy.claude.com/verify/deac7e0d88ac6ccf019037d08dfa6779" class="cert-verify" target="_blank" rel="noopener">Verificar insignia ↗</a>
-          </article>
-
-          <article class="cert-card">
-            <div class="cert-header">
-              <span class="cert-issuer"><span class="cert-logo" aria-hidden="true"><img src="icons/claude.svg" alt="" width="16" height="16" loading="lazy" decoding="async"></span>Claude Academy</span>
-              <span class="cert-year">2026</span>
-            </div>
-            <h3 class="cert-title">Introduction to Claude TAG</h3>
-            <p class="cert-type">Insignia</p>
-            <p class="cert-description">Trabajo con agentes guiados por herramientas y automatización de procesos.</p>
-            <a href="https://academy.claude.com/verify/6a7a9b1f12e35b8a9ffd9c401e3182ef" class="cert-verify" target="_blank" rel="noopener">Verificar insignia ↗</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    
-    <div class="section-divider"></div>
-<!-- 08 — Contacto -->
-    <section id="contacto" class="section contacto" aria-labelledby="contacto-title">
-      <div class="container">
-        <header class="section-header">
-                    <h2 id="contacto-title" class="section-title">Contacto</h2>
-        </header>
-        <div class="contact-grid">
-          <div class="contact-info">
-            <p>Interesado en una conversación sobre un proyecto, pasantía o colaboración. Escríbeme y con gusto respondo.</p>
-            <ul class="contact-methods">
-              <li class="contact-item">
-                <span class="contact-icon">✉</span>
-                <div>
-                  <span class="contact-label">Email</span>
-                  <a href="mailto:acamicamacho@gmail.com" class="contact-value">acamicamacho@gmail.com</a>
-                </div>
-              </li>
-              <li class="contact-item">
-                <span class="contact-icon">📱</span>
-                <div>
-                  <span class="contact-label">Teléfono</span>
-                  <a href="tel:+573016539723" class="contact-value">+57 301 653 9723</a>
-                </div>
-              </li>
-              <li class="contact-item">
-                <span class="contact-icon">💻</span>
-                <div>
-                  <span class="contact-label">GitHub</span>
-                  <a href="https://github.com/acamilox" class="contact-value" target="_blank" rel="noopener">github.com/acamilox</a>
-                </div>
-              </li>
-              <li class="contact-item">
-                <span class="contact-icon">🔗</span>
-                <div>
-                  <span class="contact-label">LinkedIn</span>
-                  <a href="https://www.linkedin.com/in/andr%C3%A9s-camilo-camacho-labrador-05b034246/" class="contact-value" target="_blank" rel="noopener">Andrés Camilo Camacho</a>
-                </div>
-              </li>
-              <li class="contact-item">
-                <span class="contact-icon">📍</span>
-                <div>
-                  <span class="contact-label">Ubicación</span>
-                  <span class="contact-value">Bogotá, Colombia</span>
-                </div>
-              </li>
-              <li class="contact-item">
-                <span class="contact-icon">⏱</span>
-                <div>
-                  <span class="contact-label">Disponibilidad</span>
-                  <span class="contact-value">Inmediata</span>
-                </div>
-              </li>
-            </ul>
-          </div>
-          <form class="contact-form" id="contact-form" action="mailto:acamicamacho@gmail.com" method="POST" enctype="text/plain" novalidate>
-            <div class="form-group">
-              <label for="name" class="form-label">Nombre</label>
-              <input type="text" id="name" name="name" class="form-input" required autocomplete="name" placeholder="Tu nombre completo">
-            </div>
-            <div class="form-group">
-              <label for="email" class="form-label">Email</label>
-              <input type="email" id="email" name="email" class="form-input" required autocomplete="email" placeholder="tu@email.com">
-            </div>
-            <div class="form-group">
-              <label for="subject" class="form-label">Asunto</label>
-              <input type="text" id="subject" name="subject" class="form-input" required placeholder="Asunto del mensaje">
-            </div>
-            <div class="form-group">
-              <label for="message" class="form-label">Mensaje</label>
-              <textarea id="message" name="message" class="form-textarea" rows="5" required placeholder="Escribe tu mensaje..."></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary btn-full">Enviar mensaje</button>
-            <p id="form-status" class="form-status" aria-live="polite"></p>
-          </form>
+    <section id="contacto">
+      <div class="wrap block">
+        <h2>Contacto</h2>
+        <div class="channels">
+          <a target="_blank" rel="noopener noreferrer" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=acamicamacho%40gmail.com&amp;su=Contacto+desde+tu+portfolio&amp;body=Hola%2C+Andr%C3%A9s%3A%0A%0AVi+tu+portfolio+y+me+gustar%C3%ADa+conversar+contigo+sobre+una+oportunidad+de+desarrollo+backend.+%C2%BFCu%C3%A1ndo+tendr%C3%ADas+tiempo+para+hablar%3F%0A%0ASaludos%2C" aria-label="Redactar correo en Gmail" title="Gmail">
+            <svg aria-hidden="true" viewBox="0 0 32 24">
+              <path fill="#4285f4" d="M0 6l7 5v13H2a2 2 0 0 1-2-2Z"/>
+              <path fill="#34a853" d="M32 6l-7 5v13h5a2 2 0 0 0 2-2Z"/>
+              <path fill="#ea4335" d="M7 2.5 16 9l9-6.5V11l-9 6.5L7 11Z"/>
+              <path fill="#c5221f" d="M0 6V3a3 3 0 0 1 5-2l2 1.5V11Z"/>
+              <path fill="#fbbc04" d="M32 6V3a3 3 0 0 0-5-2l-2 1.5V11Z"/>
+            </svg>
+          </a>
+          <a target="_blank" rel="noopener noreferrer" href="https://wa.me/573016539723" aria-label="Escribir por WhatsApp" title="WhatsApp">
+            <svg aria-hidden="true" viewBox="0 0 32 32">
+              <path fill="#19b956" d="M1 31l2.2-7.8A15 15 0 1 1 9 29Z"/>
+              <path fill="white" d="M10 8q-5 3 0 10 4 5 10 6 4 0 4-4l-5-2-2 2q-4-2-6-6l2-2-2-4Z"/>
+            </svg>
+          </a>
+          <a target="_blank" rel="noopener noreferrer" href="https://discord.com/channels/@me" aria-label="Abrir Discord" title="Discord">
+            <svg aria-hidden="true" viewBox="0 0 32 24" fill="#5865f2">
+              <path fill-rule="evenodd" d="M6 2Q9 .5 12 0l1 2q3-.5 6 0l1-2q3 .5 6 2 6 8 5.8 18-4 3-8 4l-1.7-2.8 2.5-1.3-.7-.6q-8 3.6-15.8 0l-.7.6 2.5 1.3L8.2 24Q4 23 .2 20 0 10 6 2ZM8 13a2.8 3.3 0 1 0 5.6 0A2.8 3.3 0 1 0 8 13Zm10.4 0a2.8 3.3 0 1 0 5.6 0 2.8 3.3 0 1 0-5.6 0Z"/>
+            </svg>
+          </a>
         </div>
       </div>
     </section>
   </main>
-
-  <!-- Footer -->
-  <footer class="footer" role="contentinfo">
-    <p class="footer-copyright">
-      © 2026 Andrés Camilo Camacho Labrador.
-    </p>
+  <footer class="wrap">
+    <small>© 2026 Andrés Camilo Camacho Labrador</small>
   </footer>
-
-  <script src="script.js"></script>
-  <script type="module">
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    mermaid.initialize({
-      startOnLoad: true,
-      theme: 'base',
-      themeVariables: {
-        darkMode: true,
-        background: '#151d28',
-        primaryColor: '#1b2634',
-        primaryTextColor: '#e8edf2',
-        primaryBorderColor: '#2d3e50',
-        secondaryColor: '#22303f',
-        secondaryTextColor: '#8b98a8',
-        tertiaryColor: '#151d28',
-        lineColor: '#00d4ff',
-        textColor: '#e8edf2',
-        fontSize: '14px'
-      },
-      fontFamily: '"JetBrains Mono", monospace',
-      securityLevel: 'strict',
-      flowchart: { curve: 'basis', htmlLabels: true },
-      class: { htmlLabels: true }
-    });
-  </script>
+  <svg hidden aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14" />
+  <path d="m19 12-7 7-7-7" /></symbol>
+<symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></symbol>
+<symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" /></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+  <rect x="2" y="4" width="20" height="16" rx="2" /></symbol>
+<symbol id="i-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="i-code-xml" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></symbol>
+<symbol id="i-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3" />
+  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+  <path d="M3 12a9 3 0 0 0 18 0" /></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" /></symbol>
+<symbol id="i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19h8" />
+  <path d="m4 17 6-6-6-6" /></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol>
+<symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+<symbol id="i-docker" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 5A2.5 2.5 0 0 0 18 7.5 2.5 2.5 0 0 0 15.5 5H12v2a3 3 0 0 0 3 3h1.5v1.5H15A4.5 4.5 0 0 1 10.5 7V5H4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h11a4 4 0 0 0 4-4v-5h2a3 3 0 0 0 3-3V5Z"/></symbol>
+<symbol id="i-git" viewBox="0 0 24 24" fill="currentColor"><path d="M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z"/></symbol>
+<symbol id="i-linux" viewBox="0 0 24 24" fill="currentColor"><path d="M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z"/></symbol>
+<symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2M4.3 9h3.2v10.6H4.3zM4 5.7a1.9 1.9 0 1 0 3.8 0 1.9 1.9 0 1 0-3.8 0M10 9h3.1v1.5c1-2.4 6.9-3.2 6.9 2.8v6.3h-3.3V14c0-3.3-3.4-3.2-3.4 0v5.6H10z"/></symbol>
+</svg>
 </body>
 </html>

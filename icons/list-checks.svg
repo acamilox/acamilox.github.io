@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150" fill="none" stroke="#49e0c2" stroke-linejoin="round">
+  <defs>
+    <pattern id="grid" width="48" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 12L24 0L48 12L24 24Z" stroke-opacity=".115" stroke-width=".7"/>
+    </pattern>
+    <linearGradient id="glass" x2=".25" y2="1">
+      <stop stop-color="#49e0c2" stop-opacity=".42"/><stop offset="1" stop-color="#49e0c2" stop-opacity=".08"/>
+    </linearGradient>
+    <g id="plate">
+      <path d="M117 72v7q0 3 5 6l51 25q7 4 14 0l51-25q5-3 5-6v-7" fill="#0e1b30"/>
+      <path d="M122 67l51-25q7-4 14 0l51 25q10 5 0 10l-51 25q-7 4-14 0l-51-25q-10-5 0-10Z" fill="#101e32"/>
+      <path d="M122 67l51-25q7-4 14 0l51 25q10 5 0 10l-51 25q-7 4-14 0l-51-25q-10-5 0-10Z" fill="url(#glass)"/>
+    </g>
+    <g id="wire">
+      <path d="M132 87L84 63H36L-8 41M130 94l-46-23H60M145 103l-55 0-44 22H0M144 111h-36l-50 25" opacity=".6"/>
+      <path d="M148 47l-46-23H72" stroke-dasharray="3 4" opacity=".55"/>
+      <g fill="#49e0c2"><circle cx="60" cy="71" r="2"/><circle cx="90" cy="103" r="2"/><circle cx="72" cy="24" r="1.6"/></g>
+    </g>
+  </defs>
+  <path fill="url(#grid)" stroke="none" d="M0 0h360v150H0z"/>
+  <use href="#wire"/><use href="#wire" transform="translate(360 0) scale(-1 1)"/>
+  <use href="#plate" y="21" opacity=".5"/><use href="#plate" y="10" opacity=".85"/><use href="#plate"/>
+  <g transform="translate(155 16) scale(2.08)" stroke-width="1.65" stroke-linecap="round" fill="#13233a">
+    <path d="M13 5h8" />
+  <path d="M13 12h8" />
+  <path d="M13 19h8" />
+  <path d="m3 17 2 2 4-4" />
+  <path d="m3 7 2 2 4-4" />
+  </g>
+</svg>

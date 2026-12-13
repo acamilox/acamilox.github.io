@@ -1,52 +1,35 @@
-# Portfolio personal — Andrés Camilo Camacho Labrador
+# Andrés Camacho · Desarrollador backend junior
 
-Sitio estático (HTML/CSS/JS) alojado en GitHub Pages. Sin frameworks, sin build: abre `index.html` y funciona.
+[Ver el portfolio en GitHub Pages](https://acamilox.github.io/)
 
-## Qué hay dentro
+Portfolio personal en español sobre desarrollo de APIs REST con Python y FastAPI, automatización de procesos y trabajo con bases de datos.
 
-**Hero** — Nombre, rol (Backend / Python / IA), enlaces a GitHub, LinkedIn y correo.
+## Contenido
 
-**Stack técnico** — Iconos con tooltip: Python, FastAPI, PostgreSQL, Docker, Git, Linux, Bash, VS Code, OpenCode, Claude, Codex, OpenClaw. Cada uno enlaza a su web oficial.
+- **Inicio** presenta mi perfil y permite descargar el CV.
+- **Proyectos** reúne una API de autenticación con JWT, un gestor de tareas y un acortador de enlaces. Cada proyecto incluye tecnologías, detalles de implementación y acceso al repositorio.
+- **Experiencia y Stack** describen mi trayectoria profesional y las herramientas que utilizo.
+- **Formación, Certificados e Insignias** tienen accesos independientes desde el menú. Cada credencial enlaza a su página de verificación.
+- **Contacto** permite redactar un correo en Gmail, iniciar una conversación en WhatsApp o abrir la bandeja de mensajes de Discord.
 
-**Experiencia** — Dos tarjetas:
-- Social Medical Data (2024–actualidad): APIs REST, migración a PostgreSQL, Docker, JWT, testing.
-- Banco Agrario (2022–2024): Soporte, automatización, SQL Server, reporting.
+## Vista previa local
 
-**Formación** — Ingeniería de Sistemas, Universidad Piloto de Colombia (2018–2024). Materias relevantes y proyecto de grado.
+El sitio usa HTML, CSS y JavaScript sin dependencias de compilación. Puedes abrir `index.html` directamente o ejecutar este comando desde la raíz del repositorio con Python 3 instalado.
 
-**Proyectos** — Tres tarjetas plantilla (vacías, lista para rellenar) con estructura: etiqueta, título, descripción, stack, features y botón deshabilitado.
-
-**Diagramas de arquitectura** — Tres diagramas ER (Mermaid) renderizados en tarjetas: Task Manager, Auth JWT, URL Shortener.
-
-**Mis Configuraciones** — Accesos directos a mis dotfiles y configs públicas: Neovim, Tmux, Ghostty, OpenCode, Codex, Zsh, Git, P10K, Aerospac.
-
-**Contacto** — Formulario simple (Formspree) + enlaces directos a GitHub, LinkedIn, Email.
-
-## Detalles técnicos
-
-- **Tema oscuro** técnico, tipografía JetBrains Mono + Geist.
-- **Responsive**: mobile-first, breakpoints en 640/1024px.
-- **Favicon** SVG animado (terminal `$` con cursor parpadeante).
-- **Accesibilidad**: landmarks, aria-labels, foco visible, contraste AA.
-- **JS mínimo**: toggle tema (persistido en localStorage), año dinámico en footer, scroll suave, intersección para animaciones.
-
-## Estructura
-
-```
-.
-├── index.html      # Todo el contenido
-├── styles.css      # Estilos completos
-├── script.js       # Interacciones mínimas
-├── favicon.svg     # Favicon animado
-├── icons/          # Logos SVG (stack)
-├── perfil.jpg      # Foto (añadir manualmente)
-└── CV-Andres-Camacho-Labrador.pdf
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-## Despliegue
+Abre [localhost:8000](http://localhost:8000/) en el navegador.
 
-Push a `main` → GitHub Pages publica automáticamente en `https://acamilox.github.io`.
+## Mantenimiento
 
----
+| Archivo | Función |
+| --- | --- |
+| `index.html` | Contenido, navegación, enlaces y símbolos SVG |
+| `styles.css` | Diseño adaptable, temas y animaciones que respetan la preferencia de movimiento reducido |
+| `script.js` | Menú móvil, sección activa, preferencia de tema y animaciones al desplazarse |
+| `fonts/` e `icons/` | Fuentes locales, ilustraciones y licencias |
+| `perfil.jpg` y `CV-Andres-Camacho-Labrador.pdf` | Foto de perfil y hoja de vida descargable |
 
-Hecho a mano. Sin generadores, sin dependencias innecesarias.
+Al añadir una sección al menú, haz coincidir el destino del enlace con el atributo `id` de la sección. Antes de publicar, comprueba los enlaces de los proyectos y las credenciales, la descarga del CV y la navegación en móvil y escritorio.
