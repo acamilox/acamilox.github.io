@@ -23,17 +23,17 @@
 }
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #090f1b;
-  --panel: #101a2b;
-  --line: #293951;
-  --text: #f4f7ff;
-  --muted: #bac8df;
-  --blue: #88bfff;
-  --halo: #163961;
+  --bg: #060a11;
+  --panel: #101825;
+  --line: #35455c;
+  --text: #f8fbff;
+  --muted: #cbd7e8;
+  --blue: #83ceff;
+  --halo: #153556;
 }
 [data-theme="dark"] .primary { background: #315fdb }
 [data-theme="dark"] .primary:hover { background: #224ab9 }
-[data-theme="dark"] .button:not(.primary) { border-color: #47658d }
+[data-theme="dark"] .button:not(.primary) { border-color: #637fa3 }
 [data-theme="dark"] .button:not(.primary):hover { background: #213553 }
 [data-theme="dark"] .tags li { background: #203451; color: #d3e6ff }
 [data-theme="dark"] summary:hover { color: white }

@@ -47,6 +47,7 @@ const root = document.documentElement;
 
 function updateThemeButton() {
   const dark = root.dataset.theme === 'dark';
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--panel').trim();
   theme.setAttribute('aria-pressed', String(dark));
   theme.title = dark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro';
 }
