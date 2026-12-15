@@ -14,8 +14,8 @@
       if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
     } catch {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=10">
-  <script src="script.js?v=6" defer></script>
+  <link rel="stylesheet" href="styles.css?v=11">
+  <script src="script.js?v=7" defer></script>
 </head>
 <body>
   <a class="skip" href="#hero">Saltar al contenido</a>
@@ -103,79 +103,40 @@
       <h2>Proyectos personales</h2>
       <div class="projects">
         <article>
-          <img class="cover" src="icons/shield-check.svg" alt="">
-          <div class="copy">
-            <h3>Autenticación JWT</h3>
-            <p>Registro e inicio de sesión con permisos distintos para usuarios y administradores.</p>
-            <ul class="tags"><li>FastAPI</li><li>PostgreSQL</li><li>Docker</li></ul>
-            <a class="repo" href="https://github.com/acamilox/API-de-Autenticacion-con-JWT" aria-label="Ver código de Autenticación JWT en GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg> Ver código <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
-            <details>
-              <summary>Detalles técnicos <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-              <p>Usé bcrypt para guardar hashes de las contraseñas y configuré la expiración de los tokens JWT. Con Docker Compose se levantan la API y la base de datos juntas.</p>
-            </details>
-          </div>
-        </article>
-        <article>
           <img class="cover" src="icons/list-checks.svg" alt="">
           <div class="copy">
+            <span class="progress">En desarrollo</span>
             <h3>Task Manager API</h3>
-            <p>Gestión de tareas con operaciones CRUD y documentación interactiva en Swagger.</p>
-            <ul class="tags"><li>FastAPI</li><li>SQLAlchemy</li><li>SQLite</li></ul>
+            <p>Estoy construyendo una API para crear, consultar, actualizar y eliminar tareas. El primer paso es diseñar la base de datos y conectarla con FastAPI.</p>
+            <ul class="tags"><li>Python</li><li>FastAPI</li><li>SQL</li></ul>
             <a class="repo" href="https://github.com/acamilox/Task-Manager-API" aria-label="Ver código de Task Manager API en GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg> Ver código <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
-            <details>
-              <summary>Detalles técnicos <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-              <p>Separé los modelos de datos, los esquemas y las operaciones CRUD. Pydantic valida los datos de entrada y SQLAlchemy gestiona la persistencia en SQLite.</p>
-            </details>
           </div>
         </article>
-        <article>
-          <img class="cover" src="icons/link.svg" alt="">
-          <div class="copy">
-            <h3>URL Shortener API</h3>
-            <p>Servicio que convierte enlaces largos en URLs cortas, redirige al destino y registra las visitas.</p>
-            <ul class="tags"><li>Python</li><li>FastAPI</li><li>SQLite</li></ul>
-            <a class="repo" href="https://github.com/acamilox/URL-Shortener-API" aria-label="Ver código de URL Shortener API en GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg> Ver código <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
-            <details>
-              <summary>Detalles técnicos <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-              <p>Validé las URLs con Pydantic y generé códigos alfanuméricos con secrets. La API busca el destino en SQLite mediante SQLAlchemy y responde con una redirección HTTP 301.</p>
-            </details>
-          </div>
-        </article>
+        <div class="empty-project" aria-hidden="true"></div>
+        <div class="empty-project" aria-hidden="true"></div>
       </div>
     </section>
 
     <section class="wrap block" id="arquitectura">
-      <h2>Diagramas de arquitectura</h2>
-        <details open>
-          <summary>Autenticación JWT <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-          <ol class="flow" aria-label="Flujo de Autenticación JWT">
-            <li><svg aria-hidden="true"><use href="#i-terminal"/></svg><strong>Cliente</strong>Envía credenciales</li>
-            <li><svg aria-hidden="true"><use href="#i-code-xml"/></svg><strong>FastAPI</strong>Procesa el inicio de sesión</li>
-            <li><svg aria-hidden="true"><use href="#i-database"/></svg><strong>PostgreSQL</strong>Devuelve el hash y el rol</li>
-            <li><svg aria-hidden="true"><use href="#i-code-xml"/></svg><strong>FastAPI</strong>Verifica con bcrypt y emite el JWT</li>
-          </ol>
-          <p>Si las credenciales son válidas, el cliente recibe un token con caducidad para acceder a las rutas protegidas.</p>
-        </details>
-        <details>
-          <summary>Task Manager API <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-          <ol class="flow" aria-label="Flujo de Task Manager API">
-            <li><svg aria-hidden="true"><use href="#i-terminal"/></svg><strong>Cliente</strong>Envía una tarea</li>
-            <li><svg aria-hidden="true"><use href="#i-code-xml"/></svg><strong>FastAPI</strong>Valida con Pydantic</li>
-            <li><svg aria-hidden="true"><use href="#i-code-xml"/></svg><strong>Capa CRUD</strong>Usa SQLAlchemy</li>
-            <li><svg aria-hidden="true"><use href="#i-database"/></svg><strong>SQLite</strong>Guarda la tarea</li>
-          </ol>
-          <p>La API devuelve la tarea creada al cliente. El esquema de entrada y el modelo de persistencia se definen por separado.</p>
-        </details>
-        <details>
-          <summary>URL Shortener API <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-          <ol class="flow" aria-label="Flujo de URL Shortener API">
-            <li><svg aria-hidden="true"><use href="#i-terminal"/></svg><strong>Navegador</strong>Solicita un enlace corto</li>
-            <li><svg aria-hidden="true"><use href="#i-code-xml"/></svg><strong>FastAPI</strong>Extrae el código</li>
-            <li><svg aria-hidden="true"><use href="#i-database"/></svg><strong>SQLite</strong>Consulta el destino y registra la visita</li>
-            <li><svg aria-hidden="true"><use href="#i-terminal"/></svg><strong>Navegador</strong>Sigue la redirección 301</li>
-          </ol>
-          <p>FastAPI consulta el enlace mediante SQLAlchemy y devuelve la dirección original en la cabecera Location.</p>
-        </details>
+      <h2>Arquitectura y diseño de software</h2>
+      <div class="diagrams">
+        <label class="diagram">
+          <input type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp" aria-label="Adjuntar foto de diagrama 1">
+          <svg aria-hidden="true"><use href="#i-image"/></svg>
+          Adjuntar foto de diagrama
+        </label>
+        <label class="diagram">
+          <input type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp" aria-label="Adjuntar foto de diagrama 2">
+          <svg aria-hidden="true"><use href="#i-image"/></svg>
+          Adjuntar foto de diagrama
+        </label>
+        <label class="diagram">
+          <input type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp" aria-label="Adjuntar foto de diagrama 3">
+          <svg aria-hidden="true"><use href="#i-image"/></svg>
+          Adjuntar foto de diagrama
+        </label>
+      </div>
+      <p class="preview-note" role="status"></p>
     </section>
 
     <section class="wrap block" id="stack">
@@ -281,6 +242,11 @@
     <small>© 2026 Andrés Camilo Camacho Labrador</small>
   </footer>
   <svg hidden aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="3" y="3" width="18" height="18" rx="3"/>
+  <circle cx="9" cy="9" r="2"/>
+  <path d="m3 18 5-4 3 2 5-6 5 6"/>
+</symbol>
 <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14" />
   <path d="m19 12-7 7-7-7" /></symbol>
 <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" />

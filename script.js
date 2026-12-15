@@ -75,3 +75,28 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
   });
   document.querySelectorAll('.projects article, .job').forEach(item => entrances.observe(item));
 }
+
+// Las imágenes seleccionadas solo se muestran en este navegador.
+document.querySelectorAll('.diagram input').forEach(input => {
+  input.addEventListener('change', () => {
+    const file = input.files[0];
+    if (!file) return;
+    const frame = input.closest('.diagram');
+    const note = document.querySelector('.preview-note');
+    const image = new Image();
+    image.alt = file.name;
+    const url = URL.createObjectURL(file);
+    image.onload = () => {
+      URL.revokeObjectURL(url);
+      frame.querySelector('img')?.remove();
+      frame.prepend(image);
+      note.textContent = 'Vista previa local. Las imágenes se borran al recargar la página.';
+    };
+    image.onerror = () => {
+      URL.revokeObjectURL(url);
+      note.textContent = 'No se pudo mostrar la imagen. Exporta el diagrama como PNG o SVG.';
+    };
+    image.src = url;
+    input.value = '';
+  });
+});
