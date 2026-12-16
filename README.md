@@ -8,7 +8,7 @@ Portfolio personal en español sobre desarrollo de APIs REST con Python y FastAP
 
 - **Inicio** presenta mi perfil y permite descargar el CV.
 - **Sobre mí** presenta mi perfil y mis objetivos en arquitectura de software, Cloud Computing y DevOps.
-- **Proyectos personales** presenta Task Manager API, en desarrollo con Python, FastAPI y SQL. Incluye una consulta de ejemplo y un enlace al repositorio.
+- **Proyectos personales** presenta Task Manager API, desplegada en Vercel con PostgreSQL en Neon. Incluye una consulta de ejemplo y enlaces a [Swagger UI](https://task-manager-api-iota-jet.vercel.app/docs) y al [repositorio](https://github.com/acamilox/task-manager-api).
 - **Experiencia y Stack** describen mi trayectoria profesional y las herramientas que utilizo, incluidas las de IA y automatización.
 - **Formación, Certificados e Insignias** tienen accesos independientes desde el menú. Cada credencial enlaza a su página de verificación.
 - **Contacto** permite redactar un correo en Gmail o iniciar una conversación en WhatsApp.
