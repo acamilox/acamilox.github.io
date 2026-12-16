@@ -100,8 +100,6 @@ h1 { font-size: clamp(46px, 5.65vw, 76px); letter-spacing: -.07em; margin: 16px 
 .block + .block { border-top: 1px solid var(--line) }
 h2 { font-size: clamp(28px, 2.7vw, 38px); letter-spacing: -.045em }
 #hero, #experiencia, #formacion { background-color: var(--panel) }
-.repo { color: var(--text); font-weight: 650; min-height: 44px }
-.repo:hover { color: var(--blue) }
 .job > :last-child { padding-left: 26px; border-left: 2px solid #ccdafa; position: relative }
 .job > :last-child::before {
   content: ""; position: absolute; top: 7px; left: -6px;
@@ -238,7 +236,6 @@ footer { border-top: 1px solid var(--line); padding-block: 22px }
 }
 @media (max-width: 460px) {
   .project-links { display: grid; gap: 6px }
-  .project-links .repo { justify-content: center }
   .projects .tags { display: grid; grid-template-columns: repeat(2, 1fr); text-align: center }
   .api-example pre code { font-size: 12px }
 }
