@@ -14,7 +14,7 @@
       if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
     } catch {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=12">
   <script src="script.js?v=7" defer></script>
 </head>
 <body>
@@ -102,17 +102,30 @@
       <h2>Proyectos personales</h2>
       <div class="projects">
         <article>
-          <img class="cover" src="icons/list-checks.svg" alt="">
           <div class="copy">
-            <span class="progress">En desarrollo</span>
-            <h3>Task Manager API</h3>
-            <p>Construí una API REST para listar, crear, actualizar y eliminar tareas. Las tareas se guardan en PostgreSQL con un título, una descripción y un estado de completado. Definí las respuestas con Pydantic y documenté las rutas de forma interactiva con Swagger UI.</p>
-            <ul class="tags"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Pydantic</li></ul>
-            <a class="repo" href="https://github.com/acamilox/task-manager-api" aria-label="Ver código de Task Manager API en GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg> Ver código <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            <div class="project-heading">
+              <h3>Task Manager API</h3>
+              <span class="progress">En desarrollo</span>
+            </div>
+            <p>Desarrollé una API REST para crear, consultar, actualizar y eliminar tareas. Implementé cinco rutas con FastAPI y consultas SQL parametrizadas en PostgreSQL. Cada operación se puede probar desde Swagger UI.</p>
+            <ul class="tags" aria-label="Tecnologías del proyecto"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Pydantic</li></ul>
+            <div class="project-links">
+              <a class="button primary" href="https://github.com/acamilox/task-manager-api"><svg aria-hidden="true"><use href="#i-github"/></svg> Ver en GitHub</a>
+              <a class="repo" href="https://github.com/acamilox/task-manager-api#readme">Documentación <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            </div>
           </div>
+          <figure class="api-example">
+            <figcaption>Ejemplo de consulta</figcaption>
+            <div class="request"><code><b>GET</b> /tasks/7</code><span>200 OK</span></div>
+            <pre><code>{
+  "id": <b>7</b>,
+  "titulo": <em>"Probar la API"</em>,
+  "descripcion": <em>"Validar GET"</em>,
+  "completado": <b>false</b>,
+  "fecha_creacion": <em>"2026-12-16T15:30:00Z"</em>
+}</code></pre>
+          </figure>
         </article>
-        <div class="empty-project" aria-hidden="true"></div>
-        <div class="empty-project" aria-hidden="true"></div>
       </div>
     </section>
 

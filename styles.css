@@ -100,7 +100,7 @@ h1 { font-size: clamp(46px, 5.65vw, 76px); letter-spacing: -.07em; margin: 16px 
 .block + .block { border-top: 1px solid var(--line) }
 h2 { font-size: clamp(28px, 2.7vw, 38px); letter-spacing: -.045em }
 #hero, #experiencia, #formacion { background-color: var(--panel) }
-.repo { color: var(--text); font-weight: 650; margin-bottom: 16px; min-height: 32px }
+.repo { color: var(--text); font-weight: 650; min-height: 44px }
 .repo:hover { color: var(--blue) }
 .job > :last-child { padding-left: 26px; border-left: 2px solid #ccdafa; position: relative }
 .job > :last-child::before {
@@ -111,21 +111,43 @@ h2 { font-size: clamp(28px, 2.7vw, 38px); letter-spacing: -.045em }
   box-shadow: 0 0 0 100vmax var(--panel);
   clip-path: inset(0 -100vmax);
 }
-.projects { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; align-items: stretch; margin-top: 32px }
-article { --glow: #07867544; border: 1px solid var(--line); background: var(--panel); border-radius: 15px; overflow: hidden }
-.cover { display: block; width: 100%; background: radial-gradient(ellipse at center,var(--glow),transparent 85%), #0d1727; border-bottom: 1px solid var(--line) }
-.copy { padding: 24px }
+.projects { margin-top: 28px }
+.projects article {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(22px, 4vw, 54px);
+  padding: clamp(18px, 3vw, 40px);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.project-heading, .project-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px }
+.project-heading h3 { font-size: clamp(24px, 2.3vw, 30px) }
+.progress { color: var(--blue); font-size: 14px; font-weight: 600 }
+.progress::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: currentColor; margin: 0 7px 2px 0 }
+.project-links { margin-top: 26px }
+.project-links a { font-size: 15px }
+.api-example {
+  margin: 0;
+  min-width: 0;
+  padding: clamp(14px, 2vw, 24px);
+  color: #e2edff;
+  background: #0b1525;
+  border: 1px solid #31465f;
+  border-radius: 12px;
+}
+.api-example figcaption { color: #b4c9e3; font-size: 14px }
+.request { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #31465f; padding: 10px 0 14px }
+.request span, .api-example em { color: #8be5c7; font-style: normal }
+.api-example b { color: #83ceff }
+.api-example pre { margin: 14px 0 0; white-space: pre-wrap; overflow-wrap: anywhere }
+.api-example code, .request { font: 13px/1.75 var(--mono) }
+.api-example pre code { display: block }
 h3 { font-size: 23px; letter-spacing: -.035em }
 .copy p, .job p { margin: 12px 0 0 }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 20px 0 }
 .tags li { background: #edf2fc; color: #354a73; border-radius: 5px; padding: 5px 8px; font: 12px var(--mono) }
-.progress { display: block; color: var(--blue); font: 13px var(--mono); margin-bottom: 10px }
-.empty-project {
-  border: 1px dashed color-mix(in srgb, var(--muted) 55%, transparent);
-  border-radius: 15px;
-  background: var(--panel);
-}
-.empty-project { align-self: stretch; min-height: 110px }
 /* Trayectoria y contacto */
 .job, dl div { display: grid; grid-template-columns: 30% auto; margin-top: 36px; gap: 18px }
 .job > :first-child { font: 14px/2 var(--mono) }
@@ -175,9 +197,7 @@ footer { border-top: 1px solid var(--line); padding-block: 22px }
 @media (max-width: 1200px) {
   .wrap { width: 90% }
   .bio { font-size: 17px }
-  .projects { gap: 12px }
   #links { gap: 14px; font-size: 14px }
-  .copy { padding: 18px }
   .tags li { padding: 4px; font-size: 11px }
   h3 { font-size: 21px }
 }
@@ -193,10 +213,7 @@ footer { border-top: 1px solid var(--line); padding-block: 22px }
   .open #links { max-height: calc(100dvh - 65px); overflow-y: auto }
 }
 @media (max-width: 860px) {
-  .projects { grid-template-columns: 1fr; gap: 22px }
-  article { display: grid; grid-template-columns: 38% 1fr; align-items: center }
-  .cover { border: 0 }
-  .copy { padding: 24px }
+  .projects article { grid-template-columns: minmax(0, 1fr) }
   .actions .button { padding: 12px 15px; font-size: 15px }
 }
 @media (max-width: 720px) {
@@ -210,7 +227,7 @@ footer { border-top: 1px solid var(--line); padding-block: 22px }
   .bio { margin: 16px auto 22px; font-size: 16px }
   .intro .actions { justify-content: center }
   .block { padding-block: 40px }
-  .job, dl div, article { display: block }
+  .job, dl div { display: block }
   dd, .job > :last-child { margin-top: 8px }
   .projects { margin-top: 20px }
   .tags li { padding: 5px 7px; font-size: 12px }
@@ -219,9 +236,14 @@ footer { border-top: 1px solid var(--line); padding-block: 22px }
   #menu { padding: 6px }
   .actions .button { padding: 12px; gap: 6px; font-size: 14px }
 }
+@media (max-width: 460px) {
+  .project-links { display: grid; gap: 6px }
+  .project-links .repo { justify-content: center }
+  .projects .tags { display: grid; grid-template-columns: repeat(2, 1fr); text-align: center }
+  .api-example pre code { font-size: 12px }
+}
 @media (max-width: 360px) {
   .intro .button { flex: 1; white-space: nowrap; padding-inline: 6px; font-size: 13px }
-  .copy { padding: 18px }
   .cv svg { display: none }
 }
 
@@ -250,15 +272,11 @@ footer { border-top: 1px solid var(--line); padding-block: 22px }
   #theme svg { animation: rotate-icon .32s ease-out }
   [aria-current]::after { animation: underline .25s ease-out }
   .open #links { animation: enter .25s ease-out }
-  .credentials svg, .channels svg, .cover { transition: transform .3s ease }
+  .credentials svg, .channels svg { transition: transform .3s ease }
   .button:active, .channels a:active { scale: .96 }
-  .projects article { transition: translate .25s, border-color .25s, box-shadow .25s }
-  .projects article:focus-within { border-color: var(--blue) }
   .credentials a:is(:hover,:focus-visible) svg { transform: translate(3px,-3px) }
   .channels a:is(:hover,:focus-visible) svg { transform: translateY(-4px) scale(1.1) }
   @media (hover: hover) {
-    .projects article:hover { translate: 0 -5px; border-color: var(--blue); box-shadow: 0 12px 24px #1025561a }
-    .projects article:hover .cover { transform: scale(1.04) }
     .button:hover { translate: 0 -2px }
   }
   @media (max-width: 1200px) {
