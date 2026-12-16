@@ -9,7 +9,6 @@ Portfolio personal en español sobre desarrollo de APIs REST con Python y FastAP
 - **Inicio** presenta mi perfil y permite descargar el CV.
 - **Sobre mí** presenta mi perfil y mis objetivos en arquitectura de software, Cloud Computing y DevOps.
 - **Proyectos personales** presenta Task Manager API, en desarrollo con Python, FastAPI y SQL. Hay dos espacios reservados para futuros proyectos.
-- **Arquitectura y diseño de software** incluye tres marcos para diagramas de draw.io. La selección de archivos solo muestra una vista previa local hasta recargar la página.
 - **Experiencia y Stack** describen mi trayectoria profesional y las herramientas que utilizo, incluidas las de IA y automatización.
 - **Formación, Certificados e Insignias** tienen accesos independientes desde el menú. Cada credencial enlaza a su página de verificación.
 - **Contacto** permite redactar un correo en Gmail o iniciar una conversación en WhatsApp.
@@ -35,13 +34,3 @@ Abre [localhost:8000](http://localhost:8000/) en el navegador.
 | `perfil.jpg` y `CV-Andres-Camacho-Labrador.pdf` | Foto de perfil y hoja de vida descargable |
 
 Al añadir una sección al menú, haz coincidir el destino del enlace con el atributo `id` de la sección. Antes de publicar, comprueba los enlaces de los proyectos y las credenciales, la descarga del CV y la navegación en móvil y escritorio.
-
-## Publicar un diagrama
-
-Exporta el diagrama desde draw.io como PNG o SVG y guárdalo en `diagramas/`. En `index.html`, sustituye el bloque `<label class="diagram">…</label>` correspondiente por un enlace a la imagen con una descripción de su contenido. Incluye el archivo y el HTML en el mismo commit.
-
-```html
-<a class="diagram" href="diagramas/tareas.png">
-  <img src="diagramas/tareas.png" alt="Modelo de datos de Task Manager API">
-</a>
-```
