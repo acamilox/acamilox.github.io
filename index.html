@@ -126,6 +126,48 @@
 }</code></pre>
           </figure>
         </article>
+        <article>
+          <div class="copy">
+            <div class="project-heading">
+              <h3>Autenticación con JWT</h3>
+              <span class="progress">Código disponible</span>
+            </div>
+            <p>Registro e inicio de sesión con contraseñas protegidas mediante bcrypt. Cada petición consulta el rol vigente para controlar el acceso a las rutas de administración.</p>
+            <ul class="tags" aria-label="Tecnologías del proyecto"><li>FastAPI</li><li>PostgreSQL</li><li>JWT</li><li>bcrypt</li><li>Docker</li></ul>
+            <div class="project-links">
+              <a class="button" href="https://github.com/acamilox/API-de-Autenticacion-con-JWT"><svg aria-hidden="true"><use href="#i-github"/></svg> Ver en GitHub</a>
+            </div>
+          </div>
+          <figure class="api-example">
+            <figcaption>Ejemplo de respuesta</figcaption>
+            <div class="request"><code><b>GET</b> /me</code><span>200 OK</span></div>
+            <pre><code>{
+  "username": <em>"demo"</em>,
+  "role": <em>"user"</em>
+}</code></pre>
+          </figure>
+        </article>
+        <article>
+          <div class="copy">
+            <div class="project-heading">
+              <h3>URL Shortener API</h3>
+              <span class="progress">Código disponible</span>
+            </div>
+            <p>Convierte direcciones largas en enlaces cortos. Cada redirección 301 actualiza el contador de visitas que puedes consultar con el código del enlace.</p>
+            <ul class="tags" aria-label="Tecnologías del proyecto"><li>FastAPI</li><li>SQLAlchemy</li><li>SQLite</li><li>Pydantic</li></ul>
+            <div class="project-links">
+              <a class="button" href="https://github.com/acamilox/URL-Shortener-API"><svg aria-hidden="true"><use href="#i-github"/></svg> Ver en GitHub</a>
+            </div>
+          </div>
+          <figure class="api-example">
+            <figcaption>Ejemplo de respuesta</figcaption>
+            <div class="request"><code><b>POST</b> /links</code><span>201 Created</span></div>
+            <pre><code>{
+  "code": <em>"3ab42cd1"</em>,
+  "path": <em>"/r/3ab42cd1"</em>
+}</code></pre>
+          </figure>
+        </article>
       </div>
     </section>
 

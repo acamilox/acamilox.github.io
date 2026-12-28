@@ -110,6 +110,7 @@ h2 { font-size: clamp(28px, 2.7vw, 38px); letter-spacing: -.045em }
   clip-path: inset(0 -100vmax);
 }
 .projects { margin-top: 28px }
+.projects article + article { margin-top: 24px }
 .projects article {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
